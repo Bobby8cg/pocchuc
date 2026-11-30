@@ -32,6 +32,11 @@ export interface BusinessData {
   // Proceso operativo de 10 pasos, reutilizado por /grupos-escolares y /equipos-deportivos.
   fullProcess: Array<{ number: string; title: string; body: string }>;
   aboutParagraphs: string[];
+  // Imagen del hero de la home. image vacío = degradado de marca como fallback.
+  hero: {
+    image?: string;
+    imageAlt: string;
+  };
   services: Array<{
     slug: string; // "grupos-escolares" | "equipos-deportivos" | "ejecutivos"
     eyebrow: string;
@@ -66,6 +71,8 @@ export interface BusinessData {
       title: string;
       description: string;
       keywords?: string[];
+      heroImage?: string;
+      heroImageAlt?: string;
     };
   };
 }
@@ -178,6 +185,15 @@ export const business: BusinessData = {
     "Hay viajes que no eliges hacer, pero tienes que hacer sí o sí. Un torneo escolar fuera de la ciudad. Un ejecutivo que presenta en otra plaza. Una boda de prima a la que no puedes faltar. Esos viajes no son escape — son compromiso. Y cada hora que gastas armándolos es una hora que no le dedicas a lo que sí es tu trabajo.",
     "Agencias Poc Chuc existe para resolverlos. Te entregamos el viaje completo listo para ejecutar: vuelos, hospedaje, traslados, actividades y un hub digital con todo lo que necesitas en la mano. Tú firmas y supervisas. Nosotros operamos.",
   ],
+  // PLACEHOLDER (Sesión 2) — fotografía stock de Unsplash (licencia libre, sin
+  // atribución obligatoria) para marcar los slots de imagen. Reemplazar por las
+  // fotos finales cambiando solo estas URLs. Todas las imágenes del sitio se
+  // controlan desde aquí: hero (abajo), heroImage por página y cases[].image.
+  hero: {
+    image:
+      "https://images.unsplash.com/photo-1647004936856-9ba111b90594?auto=format&fit=crop&w=1920&q=72",
+    imageAlt: "Valle de montaña al amanecer entre la niebla",
+  },
   services: [
     {
       slug: "grupos-escolares",
@@ -227,6 +243,9 @@ export const business: BusinessData = {
       client: "Instituto de Ciencias",
       date: "octubre 2026",
       highlights: "25 jugadores · 3 noches · Logística integral GDL→TRC",
+      image:
+        "https://images.unsplash.com/photo-1609921884539-25ebe1c6bd33?auto=format&fit=crop&w=1000&q=72",
+      imageAlt: "Valle de montaña con picos nevados",
     },
     {
       slug: "ciencias-la-marquesa",
@@ -235,6 +254,9 @@ export const business: BusinessData = {
       client: "Instituto de Ciencias",
       date: "diciembre 2026",
       highlights: "20 jugadores · 4 noches · GDL→CDMX con traslado terrestre",
+      image:
+        "https://images.unsplash.com/photo-1543510518-9d8afe002596?auto=format&fit=crop&w=1000&q=72",
+      imageAlt: "Bosque de pinos entre la niebla",
     },
     {
       slug: "cancun-7s-lobos",
@@ -242,6 +264,9 @@ export const business: BusinessData = {
       title: "Cancún 7s · Lobos Rugby",
       client: "Lobos Rugby",
       highlights: "Logística anual del club en su torneo bandera internacional",
+      image:
+        "https://images.unsplash.com/photo-1630252421399-ddde79af47b3?auto=format&fit=crop&w=1000&q=72",
+      imageAlt: "Vista aérea de playa turquesa en Cancún",
     },
   ],
   socialMedia: {},
@@ -265,18 +290,30 @@ export const business: BusinessData = {
     "grupos-escolares": {
       title: "Viajes para grupos escolares y universitarios",
       description: "Para escuelas y universidades que mueven equipos representativos, excursiones académicas o grupos culturales. Opción de depósito directo de padres de familia.",
+      heroImage:
+        "https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=1920&q=72",
+      heroImageAlt: "Grupo de jóvenes viajeros con mochilas en la montaña",
     },
     "equipos-deportivos": {
       title: "Viajes para equipos deportivos privados y clubes",
       description: "Armamos la logística completa de tu club deportivo: vuelos, hospedaje, traslados, hub digital. Para torneos nacionales e internacionales.",
+      heroImage:
+        "https://images.unsplash.com/photo-1760163506380-2be2a2f8bf0a?auto=format&fit=crop&w=1920&q=72",
+      heroImageAlt: "Estadio lleno de noche durante un partido",
     },
     ejecutivos: {
       title: "Viajes de trabajo para ejecutivos que viajan mucho",
       description: "Resolvemos tus viajes de trabajo con un solo mensaje. Facturamos a tu empresa o facturas individuales para reembolso. Respuesta <4h.",
+      heroImage:
+        "https://images.unsplash.com/photo-1517400508447-f8dd518b86db?auto=format&fit=crop&w=1920&q=72",
+      heroImageAlt: "Viajero frente al tablero de salidas en un aeropuerto",
     },
     "como-trabajamos": {
       title: "Nuestro proceso: cómo armamos cada viaje",
       description: "Un proceso probado en 4 fases: descubrimiento, propuesta, pre-viaje, durante y post. Cotización estándar 48h, express 24h por $500 MXN.",
+      heroImage:
+        "https://images.unsplash.com/photo-1670166738821-5dd8fa0b302f?auto=format&fit=crop&w=1920&q=72",
+      heroImageAlt: "Carretera sinuosa vista desde el aire entre montañas",
     },
     casos: {
       title: "Casos reales de viajes que hemos armado",

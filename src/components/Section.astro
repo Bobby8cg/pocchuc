@@ -3,8 +3,10 @@ export interface Props {
   variant?: 'default' | 'elevated' | 'inverse';
   id?: string;
   class?: string;
+  /** Anima la aparición del bloque al entrar en viewport. true por defecto. */
+  reveal?: boolean;
 }
-const { variant = 'default', id, class: className = '' } = Astro.props;
+const { variant = 'default', id, class: className = '', reveal = true } = Astro.props;
 
 const variants: Record<string, string> = {
   default: 'bg-surface-base-dark text-ink-primary-dark',
@@ -14,5 +16,13 @@ const variants: Record<string, string> = {
 ---
 
 <section id={id} class:list={['py-16 md:py-24 lg:py-32', variants[variant], className]}>
-  <slot />
+  {
+    reveal ? (
+      <div class="w-full" data-reveal>
+        <slot />
+      </div>
+    ) : (
+      <slot />
+    )
+  }
 </section>

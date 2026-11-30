@@ -138,15 +138,30 @@ const faqItems = [
   <Nav />
 
   <main id="inicio">
-    <!-- 1. Hero -->
-    <Section class="flex min-h-screen items-center">
-      <Container>
-        <div class="max-w-4xl">
+    <!-- 1. Hero full-bleed -->
+    <section class="relative flex min-h-[85vh] items-center overflow-hidden">
+      <div class="absolute inset-0 -z-10" aria-hidden="true">
+        {
+          page.heroImage && (
+            <img
+              src={page.heroImage}
+              alt=""
+              data-parallax="0.12"
+              fetchpriority="high"
+              class="h-full w-full object-cover"
+            />
+          )
+        }
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-base-dark/90 via-surface-base-dark/45 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-surface-base-dark/30 via-transparent to-surface-base-dark"></div>
+      </div>
+      <Container class="relative">
+        <div class="max-w-4xl" data-reveal>
           <Eyebrow>Grupos escolares y universitarios</Eyebrow>
-          <Heading as="h1" size="display-lg" class="mt-4 font-bold leading-tight">
+          <Heading as="h1" size="display-md" class="mt-4 font-bold leading-tight lg:text-display-lg">
             La escuela se enfoca en enseñar. Nosotros, en el viaje.
           </Heading>
-          <p class="mt-6 max-w-3xl text-body-lg text-ink-primary-dark/70">
+          <p class="mt-6 max-w-3xl text-body-lg text-ink-primary-dark/80">
             Armamos el viaje completo del grupo para que tú te enfoques en los chavos,
             no en reservar hoteles. De escuelas y universidades, para cualquier torneo,
             intercambio, excursión o viaje académico — nacional o internacional.
@@ -156,7 +171,7 @@ const faqItems = [
           </div>
         </div>
       </Container>
-    </Section>
+    </section>
 
     <!-- 2. ¿Es tu caso? -->
     <Section>
@@ -275,11 +290,16 @@ const faqItems = [
           {
             schoolCases.map((c) => (
               <Card>
-                <div
-                  class="aspect-video w-full rounded-md bg-divider-dark"
-                  role="img"
-                  aria-label={c.imageAlt ?? `Imagen del caso ${c.title} (pendiente)`}
-                />
+                <div class="aspect-video w-full overflow-hidden rounded-md bg-divider-dark">
+                  {c.image && (
+                    <img
+                      src={c.image}
+                      alt={c.imageAlt ?? ''}
+                      loading="lazy"
+                      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  )}
+                </div>
                 <Heading as="h3" size="h3" class="mt-6">{c.title}</Heading>
                 <p class="mt-3 text-body-md text-ink-primary-dark/70">{c.highlights}</p>
               </Card>

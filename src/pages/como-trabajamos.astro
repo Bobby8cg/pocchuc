@@ -80,15 +80,30 @@ const responsibilities = [
   <Nav />
 
   <main id="inicio">
-    <!-- 1. Hero -->
-    <Section class="flex min-h-screen items-center">
-      <Container>
-        <div class="max-w-4xl">
+    <!-- 1. Hero full-bleed -->
+    <section class="relative flex min-h-[85vh] items-center overflow-hidden">
+      <div class="absolute inset-0 -z-10" aria-hidden="true">
+        {
+          page.heroImage && (
+            <img
+              src={page.heroImage}
+              alt=""
+              data-parallax="0.12"
+              fetchpriority="high"
+              class="h-full w-full object-cover"
+            />
+          )
+        }
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-base-dark/90 via-surface-base-dark/45 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-surface-base-dark/30 via-transparent to-surface-base-dark"></div>
+      </div>
+      <Container class="relative">
+        <div class="max-w-4xl" data-reveal>
           <Eyebrow>Cómo trabajamos</Eyebrow>
-          <Heading as="h1" size="display-lg" class="mt-4 font-bold leading-tight">
+          <Heading as="h1" size="display-md" class="mt-4 font-bold leading-tight lg:text-display-lg">
             Un proceso probado. Cero improvisación.
           </Heading>
-          <p class="mt-6 max-w-3xl text-body-lg text-ink-primary-dark/70">
+          <p class="mt-6 max-w-3xl text-body-lg text-ink-primary-dark/80">
             Así es como armamos cada viaje, desde el primer mensaje hasta el regreso.
           </p>
           <div class="mt-9">
@@ -96,7 +111,7 @@ const responsibilities = [
           </div>
         </div>
       </Container>
-    </Section>
+    </section>
 
     <!-- 2. Las 4 fases -->
     <Section>
