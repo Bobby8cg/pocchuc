@@ -120,7 +120,7 @@ export const business: BusinessData = {
     {
       number: "03",
       title: "Confirmamos",
-      body: "Firma de propuesta, anticipo del 30%, y procedemos a reservas en firme con comprobantes.",
+      body: "Firma de propuesta, el anticipo acordado para ese viaje, y procedemos a reservas en firme con comprobantes.",
     },
     {
       number: "04",
@@ -173,7 +173,7 @@ export const business: BusinessData = {
     {
       number: "09",
       title: "Soporte durante el viaje",
-      body: "Acompañamiento por WhatsApp 24/7 mientras el grupo está fuera. Cualquier cambio, lo resolvemos en el momento.",
+      body: "Acompañamiento por WhatsApp durante todo el viaje mientras el grupo está fuera. Cualquier cambio, lo resolvemos en el momento.",
     },
     {
       number: "10",
