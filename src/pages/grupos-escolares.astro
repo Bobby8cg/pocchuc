@@ -4,20 +4,330 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
 import Heading from '../components/Heading.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Card from '../components/Card.astro';
+import ChecklistItem from '../components/ChecklistItem.astro';
+import DeliverableCard from '../components/DeliverableCard.astro';
+import Timeline from '../components/Timeline.astro';
+import FAQ from '../components/FAQ.astro';
 import { business } from '../data/business';
 
 const page = business.pages['grupos-escolares'];
+const { contact, cases, fullProcess } = business;
+
+// Casos relevantes para esta página: los dos del Instituto de Ciencias.
+const schoolCases = cases.filter((c) =>
+  ['ciencias-torreon', 'ciencias-la-marquesa'].includes(c.slug),
+);
+
+// Copy específico de página.
+const checks = [
+  'Eres coordinador académico, deportivo, o director responsable de llevar a un grupo o equipo fuera de la ciudad.',
+  'Cada viaje te quita 15-25 horas de armar logística — tiempo que debería ser para tus alumnos.',
+  'Los padres de familia te preguntan por los detalles (hospedaje, comidas, horarios, seguridad) y tú no tienes tiempo de contestar uno por uno.',
+  'Si algo falla, la institución te mira a ti y a nadie más.',
+  'El presupuesto está pre-aprobado por dirección pero tienes que justificar cada peso.',
+  'Tienes menores de edad en el grupo — la responsabilidad es doble.',
+];
+
+const deliverables = [
+  {
+    number: '01',
+    title: 'Propuesta formal',
+    body: 'Documento con 2-3 opciones de hospedaje y presupuesto desglosado. 48 h estándar; 24 h express por $500 MXN.',
+  },
+  {
+    number: '02',
+    title: 'Reservas en firme',
+    body: 'Hospedaje, traslados terrestres y aéreos, con comprobantes oficiales a razón social de la escuela.',
+  },
+  {
+    number: '03',
+    title: 'Hub digital personalizado',
+    body: 'Un link con todo el viaje: itinerario, vuelos, mapas, contactos, QR de boarding. Con la identidad visual de tu escuela o del grupo.',
+  },
+  {
+    number: '04',
+    title: 'Documento de contingencias',
+    body: 'Qué hacer si se pierde un vuelo, se enferma un estudiante, falla un proveedor. Protocolos acordados antes del viaje, con contactos de emergencia por rol.',
+  },
+  {
+    number: '05',
+    title: 'Soporte 24/7 por WhatsApp durante el viaje',
+    body: 'Contacto directo con nosotros y respuesta inmediata en emergencias. El coordinador no viaja solo logísticamente.',
+  },
+];
+
+const pricingCards = [
+  {
+    title: 'Fee mínimo',
+    body: 'Hay un trabajo base para cualquier viaje: research, propuesta formal y hub digital. Ese trabajo tiene un fee mínimo.',
+  },
+  {
+    title: 'Factor destino',
+    body: 'Un torneo en Torreón no requiere el mismo esfuerzo que una gira internacional. El fee refleja eso.',
+  },
+  {
+    title: 'Factor grupo',
+    body: 'Coordinar 15 personas no es lo mismo que coordinar 40. El fee se ajusta por tamaño.',
+  },
+];
+
+const differentiatorBenefits = [
+  'Ahorras 10-20 horas de administración por viaje',
+  'Cada padre tiene su comprobante y su factura si la pide',
+  'La escuela no toca el dinero — se mantiene como facilitador, no como cajero',
+  'Transparencia total: el padre ve cuánto pagó, por qué concepto, cuándo',
+];
+
+// DRAFT (Sesión 2) — redacción on-brand pendiente de validar con Roberto.
+// Son afirmaciones de política/operación: revisar antes de quitar noindex.
+const faqItems = [
+  {
+    question: '¿Puedo evitar que el entrenador o coordinador haga la colecta del dinero?',
+    answer:
+      'Sí. Con nuestro esquema de depósito directo, cada padre o integrante paga su parte a través de un link de pago individual. El coordinador nunca toca el dinero ni carga con la responsabilidad de concentrarlo. Lo recomendamos para grupos de 15 personas o más.',
+  },
+  {
+    question: '¿Qué pasa si la escuela cambia las fechas?',
+    answer:
+      'Nos avisas lo antes posible y reajustamos. El margen depende de las políticas de cada hotel y aerolínea: algunas reservas son reembolsables o modificables y otras no. Antes de confirmar cualquier reserva te decimos con claridad qué es flexible y qué no, para que decidas con la información completa.',
+  },
+  {
+    question: '¿Trabajan con presupuesto limitado de escuelas públicas?',
+    answer:
+      'Sí. Nos adaptamos al presupuesto que tengas y buscamos las mejores opciones dentro de él. Te decimos de frente qué es alcanzable con esos números y qué no, sin venderte humo.',
+  },
+  {
+    question: '¿Pueden facturar a razón social de la escuela?',
+    answer:
+      'Sí. Emitimos comprobantes y facturas a la razón social de la institución o, si lo prefieren, facturas individuales por familia. Lo acordamos antes de reservar.',
+  },
+  {
+    question: '¿Qué pasa con menores de edad sin padres?',
+    answer:
+      'Trabajamos la logística del viaje — hospedaje, traslados, itinerario y contingencias — en coordinación con los responsables que la escuela designe. La supervisión y custodia de los menores durante el viaje corresponde a la institución y a sus acompañantes; nosotros nos aseguramos de que la logística los respalde en todo momento.',
+  },
+  {
+    question: '¿Pueden armar viajes internacionales para grupos escolares?',
+    answer:
+      'Sí. Armamos viajes nacionales e internacionales. Para destinos fuera de México te acompañamos con los requisitos de documentación y los tiempos que conviene prever, aunque los trámites migratorios de cada integrante son responsabilidad de cada familia.',
+  },
+  {
+    question: "¿Qué cubre la 'contingencia' si algo sale mal durante el viaje?",
+    answer:
+      'El documento de contingencias define, antes de salir, qué se hace en los escenarios más comunes: vuelo perdido o retrasado, enfermedad de un integrante, falla de un proveedor. Incluye contactos de emergencia por rol y protocolos acordados contigo. Durante el viaje estamos disponibles por WhatsApp 24/7 para activarlos.',
+  },
+  {
+    question: '¿Trabajan con padres de familia directamente o solo con la escuela?',
+    answer:
+      'Como tú prefieras. Podemos coordinar todo a través de la escuela, tratar directo con los padres para pagos y dudas, o una combinación. Lo definimos al inicio según lo que te haga la vida más fácil.',
+  },
+  {
+    question: '¿Cuántos estudiantes máximo pueden atender?',
+    answer:
+      'Hemos armado viajes de grupos de 10 a 40 personas. Para grupos más grandes también podemos; solo necesitamos un poco más de anticipación para asegurar hospedaje y traslados con las mejores condiciones.',
+  },
+];
 ---
 
+<!-- noindex se mantiene hasta que Roberto valide el copy DRAFT (pricing, diferenciador, FAQ). -->
 <BaseLayout title={page.title} description={page.description} noindex={true}>
   <Nav />
+
   <main id="inicio">
+    <!-- 1. Hero -->
+    <Section class="flex min-h-screen items-center">
+      <Container>
+        <div class="max-w-4xl">
+          <Eyebrow>Grupos escolares y universitarios</Eyebrow>
+          <Heading as="h1" size="display-lg" class="mt-4 font-bold leading-tight">
+            La escuela se enfoca en enseñar. Nosotros, en el viaje.
+          </Heading>
+          <p class="mt-6 max-w-3xl text-body-lg text-ink-primary-dark/70">
+            Armamos el viaje completo del grupo para que tú te enfoques en los chavos,
+            no en reservar hoteles. De escuelas y universidades, para cualquier torneo,
+            intercambio, excursión o viaje académico — nacional o internacional.
+          </p>
+          <div class="mt-9">
+            <Button variant="primary" href="/contacto">Pide cotización →</Button>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 2. ¿Es tu caso? -->
     <Section>
       <Container>
-        <Heading as="h1" size="h1">Grupos escolares</Heading>
+        <div class="max-w-3xl">
+          <Eyebrow>Buyer persona</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">¿Te suena familiar?</Heading>
+        </div>
+        <div class="mt-12 max-w-3xl">
+          <ChecklistItem items={checks} />
+          <p class="mt-8 text-body-md text-ink-primary-dark/70">
+            Si asentiste a tres o más, estamos para resolverlo.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 3. Qué entregamos -->
+    <Section variant="elevated">
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Servicio</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">El servicio completo.</Heading>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {deliverables.map((d) => <DeliverableCard {...d} />)}
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 4. Cómo cotizamos -->
+    <Section>
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Pricing</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            ¿Cuánto cuesta? Depende del viaje.
+          </Heading>
+          {/* DRAFT (Sesión 2) — párrafos de pricing redactados on-brand, validar con Roberto. */}
+          <div class="mt-6 space-y-4">
+            <p class="text-body-lg text-ink-primary-dark/70">
+              No publicamos una tarifa fija porque ningún viaje es igual a otro. Cobramos
+              un fee por armar y operar la logística — no una comisión escondida en el
+              precio de tus hoteles o vuelos. Tú ves exactamente cuánto cuesta cada cosa
+              y cuánto cuesta nuestro trabajo.
+            </p>
+            <p class="text-body-lg text-ink-primary-dark/70">
+              El fee depende de tres factores: el trabajo base que lleva cualquier viaje,
+              la complejidad del destino y el tamaño del grupo. Te lo desglosamos todo en
+              la propuesta formal, sin letras chiquitas.
+            </p>
+          </div>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {
+            pricingCards.map((c) => (
+              <Card>
+                <Heading as="h3" size="h3">{c.title}</Heading>
+                <p class="mt-3 text-body-md text-ink-primary-dark/70">{c.body}</p>
+              </Card>
+            ))
+          }
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 5. Depósito directo de padres (diferenciador) -->
+    <Section variant="elevated">
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Diferenciador</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            El dinero nunca pasa por el coordinador.
+          </Heading>
+          {/* DRAFT (Sesión 2) — párrafo diferenciador on-brand, validar con Roberto. */}
+          <p class="mt-6 text-body-lg text-ink-primary-dark/70">
+            En la mayoría de los viajes escolares, el coordinador termina de cajero:
+            recolecta el dinero de cada familia, lo concentra y responde por él. Nosotros
+            lo eliminamos. Cada padre deposita directo por su parte del viaje a través de
+            un link de pago, recibe su comprobante y, si la pide, su factura. Tú coordinas
+            el viaje; nadie coordina tu chequera.
+          </p>
+        </div>
+        <div class="mt-12 max-w-3xl">
+          <ChecklistItem items={differentiatorBenefits} />
+          <p class="mt-8 text-body-sm text-ink-primary-dark/60">
+            Recomendado para grupos de 15 o más personas.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 6. Proceso -->
+    <Section>
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Proceso</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            De la cotización al regreso del equipo.
+          </Heading>
+        </div>
+        <div class="mt-12 max-w-3xl">
+          <Timeline steps={fullProcess} />
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 7. Casos relevantes -->
+    <Section variant="elevated">
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Casos</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">Ya lo hemos hecho.</Heading>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          {
+            schoolCases.map((c) => (
+              <Card>
+                <div
+                  class="aspect-video w-full rounded-md bg-divider-dark"
+                  role="img"
+                  aria-label={c.imageAlt ?? `Imagen del caso ${c.title} (pendiente)`}
+                />
+                <Heading as="h3" size="h3" class="mt-6">{c.title}</Heading>
+                <p class="mt-3 text-body-md text-ink-primary-dark/70">{c.highlights}</p>
+              </Card>
+            ))
+          }
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 8. FAQ -->
+    <Section>
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Preguntas frecuentes</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">Lo que nos preguntan.</Heading>
+        </div>
+        <div class="mt-12 max-w-3xl">
+          <FAQ items={faqItems} />
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 9. CTA final -->
+    <Section variant="inverse">
+      <Container class="text-center">
+        <div class="mx-auto max-w-3xl">
+          <Heading as="h2" size="display-md">
+            ¿Tienes un viaje escolar en el calendario?
+          </Heading>
+          <p class="mt-6 text-body-lg text-ink-primary-light/70">
+            Entre más tiempo tengamos, mejores precios conseguimos. Cotiza con al menos
+            60 días de anticipación.
+          </p>
+          <div class="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+            <Button variant="primary" href="/contacto">Pedir cotización →</Button>
+            <Button
+              variant="ghost"
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              O escríbenos por WhatsApp →
+            </Button>
+          </div>
+        </div>
       </Container>
     </Section>
   </main>
+
   <Footer />
 </BaseLayout>

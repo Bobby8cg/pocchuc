@@ -4,20 +4,217 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
 import Heading from '../components/Heading.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Card from '../components/Card.astro';
+import ChecklistItem from '../components/ChecklistItem.astro';
 import { business } from '../data/business';
 
 const page = business.pages.ejecutivos;
+const { contact } = business;
+
+// DRAFT (Sesión 2) — todo el copy de esta página se redactó on-brand; validar con Roberto.
+const forYouCards = [
+  {
+    title: 'Viajas de trabajo seguido',
+    body: 'Varias veces al mes a las mismas plazas o a destinos nuevos, y armar cada reserva ya es un trabajo en sí.',
+  },
+  {
+    title: 'No tienes tiempo de cotizar',
+    body: 'Prefieres mandar un mensaje y que alguien resuelva, en lugar de comparar hoteles y vuelos a las 11 de la noche.',
+  },
+  {
+    title: 'Necesitas facturas en orden',
+    body: 'Para tu reembolso o para tu empresa, con comprobantes correctos y a tiempo. Sin perseguir a nadie.',
+  },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'Nos escribes',
+    body: 'Un WhatsApp con el destino, las fechas y lo que necesitas. Eso basta para arrancar.',
+  },
+  {
+    number: '02',
+    title: 'Te proponemos',
+    body: 'Opciones de hospedaje y vuelos que encajan con tu perfil y tu presupuesto, rápido.',
+  },
+  {
+    number: '03',
+    title: 'Confirmas',
+    body: 'Eliges, autorizas y reservamos en firme con comprobantes.',
+  },
+  {
+    number: '04',
+    title: 'Viajas',
+    body: 'Te mandamos todo en un solo lugar y quedamos disponibles por si algo cambia en el camino.',
+  },
+];
+
+const paymentModels = [
+  {
+    title: 'Modelo 1 — Facturamos a tu empresa',
+    body: 'Tú autorizas el gasto y nosotros facturamos directo a la razón social de tu empresa. Ideal si tu compañía tiene autorización previa para proveedores externos.',
+    process: [
+      'Nos compartes los datos fiscales de tu empresa y la autorización del gasto.',
+      'Reservamos y facturamos directo a la razón social, sin que adelantes de tu bolsa.',
+      'Tu empresa recibe la factura con todo desglosado, lista para su contabilidad.',
+    ],
+  },
+  {
+    title: 'Modelo 2 — Pagas con tu tarjeta, nosotros facturamos',
+    body: 'Pagas el viaje con tu tarjeta y te entregamos la factura a tu nombre o al de tu empresa, lista para tu reembolso. Ideal si manejas tus propios gastos y los recuperas después.',
+    process: [
+      'Confirmas la reserva y pagas con tu tarjeta de forma segura.',
+      'Emitimos la factura con los datos fiscales que nos indiques.',
+      'Presentas tu reembolso con los comprobantes completos, sin cabos sueltos.',
+    ],
+  },
+];
 ---
 
+<!-- noindex se mantiene hasta que Roberto valide el copy DRAFT (toda la página). -->
 <BaseLayout title={page.title} description={page.description} noindex={true}>
   <Nav />
+
   <main id="inicio">
+    <!-- 1. Hero -->
+    <Section class="flex min-h-screen items-center">
+      <Container>
+        <div class="max-w-4xl">
+          <Eyebrow>Para ejecutivos que viajan mucho</Eyebrow>
+          <Heading as="h1" size="display-lg" class="mt-4 font-bold leading-tight">
+            Para el ejecutivo que viaja mucho. Y no tiene tiempo para reservar hoteles.
+          </Heading>
+          <p class="mt-6 max-w-3xl text-body-lg text-ink-primary-dark/70">
+            Resolvemos la logística de tus viajes de trabajo con un solo mensaje.
+            Hospedaje, cambios de último minuto, facturación transparente para tus
+            reembolsos o para tu empresa.
+          </p>
+          <div class="mt-9">
+            <Button
+              variant="primary"
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Hablar con nosotros →
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 2. Para quién es -->
     <Section>
       <Container>
-        <Heading as="h1" size="h1">Ejecutivos</Heading>
+        <div class="max-w-3xl">
+          <Eyebrow>Para quién es</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">Para ti, si:</Heading>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {
+            forYouCards.map((c) => (
+              <Card>
+                <Heading as="h3" size="h3">{c.title}</Heading>
+                <p class="mt-3 text-body-md text-ink-primary-dark/70">{c.body}</p>
+              </Card>
+            ))
+          }
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 3. Cómo funciona -->
+    <Section variant="elevated">
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Cómo funciona</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            Un solo mensaje. Nosotros resolvemos.
+          </Heading>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            steps.map((s) => (
+              <Card>
+                <span class="block text-display-md text-accent-primary">{s.number}</span>
+                <Heading as="h3" size="h4" class="mt-4">{s.title}</Heading>
+                <p class="mt-3 text-body-sm text-ink-primary-dark/70">{s.body}</p>
+              </Card>
+            ))
+          }
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 4. Dos modelos de pago -->
+    <Section>
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Pago</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">Tú eliges cómo pagar.</Heading>
+          <p class="mt-4 text-body-lg text-ink-primary-dark/70">
+            Dependiendo de las políticas de tu empresa, trabajamos de dos formas:
+          </p>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          {
+            paymentModels.map((m) => (
+              <Card class="flex flex-col">
+                <Heading as="h3" size="h3">{m.title}</Heading>
+                <p class="mt-3 text-body-md text-ink-primary-dark/70">{m.body}</p>
+                <h4 class="mt-8 text-h4 text-ink-primary-dark">Proceso:</h4>
+                <div class="mt-4">
+                  <ChecklistItem items={m.process} />
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 5. Pricing -->
+    <Section variant="elevated">
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Pricing</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">Costo transparente.</Heading>
+          {/* DRAFT (Sesión 2) — pricing on-brand, validar con Roberto. */}
+          <p class="mt-6 text-body-lg text-ink-primary-dark/70">
+            Cobramos un fee por servicio o un esquema mensual si viajas seguido — lo que
+            te convenga. Siempre desglosado y acordado antes, sin comisiones escondidas en
+            el precio de tus hoteles o vuelos. Te lo decimos claro desde el primer viaje.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 6. CTA final -->
+    <Section variant="inverse">
+      <Container class="text-center">
+        <div class="mx-auto max-w-3xl">
+          <Heading as="h2" size="display-md">Empezamos con un primer viaje.</Heading>
+          <p class="mt-6 text-body-lg text-ink-primary-light/70">
+            Sin contrato, sin mínimo. Si funciona, seguimos.
+          </p>
+          <div class="mt-9 flex justify-center">
+            <Button
+              variant="primary"
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escríbenos por WhatsApp →
+            </Button>
+          </div>
+        </div>
       </Container>
     </Section>
   </main>
+
   <Footer />
 </BaseLayout>

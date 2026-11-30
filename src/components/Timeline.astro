@@ -1,0 +1,31 @@
+---
+export interface Props {
+  steps: { number: string; title: string; body: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="relative">
+  {
+    steps.map((step, index) => (
+      <li class="relative flex gap-6 pb-10 last:pb-0">
+        {/* Línea vertical conectora (no en el último paso). */}
+        {index < steps.length - 1 && (
+          <span
+            class="absolute left-6 top-12 h-[calc(100%-3rem)] w-px -translate-x-1/2 bg-divider-dark"
+            aria-hidden="true"
+          />
+        )}
+        {/* Número en círculo accent-primary. */}
+        <span class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-primary text-button text-surface-base-dark">
+          {step.number}
+        </span>
+        {/* Contenido. */}
+        <div class="pt-2">
+          <h3 class="text-h4 text-ink-primary-dark">{step.title}</h3>
+          <p class="mt-2 max-w-2xl text-body-md text-ink-primary-dark/70">{step.body}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

@@ -4,20 +4,280 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
 import Heading from '../components/Heading.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Card from '../components/Card.astro';
+import ChecklistItem from '../components/ChecklistItem.astro';
+import DeliverableCard from '../components/DeliverableCard.astro';
+import Timeline from '../components/Timeline.astro';
+import FAQ from '../components/FAQ.astro';
 import { business } from '../data/business';
 
 const page = business.pages['equipos-deportivos'];
+const { contact, cases, fullProcess } = business;
+
+// Caso relevante para esta página: Lobos Rugby.
+const sportCases = cases.filter((c) => c.slug === 'cancun-7s-lobos');
+
+const checks = [
+  'Eres director, manager, head coach o coordinador de un club deportivo privado.',
+  'Organizas viajes a torneos nacionales o internacionales — varios al año.',
+  'Los atletas tienen que llegar descansados para competir — las horas de vuelo y los tiempos muertos importan.',
+  'El equipo técnico necesita estar junto al equipo, en el mismo hotel, con los mismos tiempos.',
+  'Cada vez que armas un viaje pierdes horas de cancha/entrenamiento.',
+  'Si la logística falla, el rendimiento deportivo lo paga.',
+];
+
+const deliverables = [
+  {
+    number: '01',
+    title: 'Propuesta formal',
+    body: 'Documento con 2-3 opciones de hospedaje y presupuesto desglosado. Facturación a razón social del club. 48 h estándar; 24 h express por $500 MXN.',
+  },
+  {
+    number: '02',
+    title: 'Reservas en firme con logística deportiva',
+    body: 'Hospedaje con prioridad en cercanía a sede del torneo, traslados sincronizados con horarios de partido, comidas adaptadas a necesidades del deportista.',
+  },
+  {
+    number: '03',
+    title: 'Hub digital con identidad del club',
+    body: 'Un link con todo el viaje: itinerario de partidos, hospedaje, mapas de sede, contactos de staff local. Con la identidad visual del club.',
+  },
+  {
+    number: '04',
+    title: 'Documento de contingencias deportivas',
+    body: 'Qué hacer si un atleta se lesiona durante el viaje, se cancela un partido por clima, se mueve el calendario del torneo. Protocolos con contactos médicos y federativos locales cuando aplique.',
+  },
+  {
+    number: '05',
+    title: 'Soporte 24/7 durante el torneo',
+    body: 'Contacto directo. Respuesta inmediata para cambios de última hora, reposiciones de equipamiento, logística médica si surge.',
+  },
+];
+
+const differentiatorBullets = [
+  'Tiempo máximo del vuelo al hotel (menor a 60 min siempre que sea posible)',
+  'Tiempo del hotel a sede del torneo (idealmente < 30 min, no más de 45)',
+  'Horarios de comida adaptados a horarios de partido (digestión + hidratación)',
+  'Hospedaje agrupado: todos los atletas y staff en el mismo hotel o piso',
+  'Días de descanso entre partidos con opciones de recuperación activa',
+];
+
+// DRAFT (Sesión 2) — redacción on-brand pendiente de validar con Roberto.
+const faqItems = [
+  {
+    question: '¿Pueden sincronizar los traslados con los horarios de partido?',
+    answer:
+      'Sí. Es el corazón de lo que hacemos. Coordinamos vuelos, hospedaje y traslados alrededor del calendario del torneo para que el equipo llegue con tiempo de calentar y descansar, no corriendo del aeropuerto a la cancha.',
+  },
+  {
+    question: '¿El cuerpo técnico se queda en el mismo hotel que los atletas?',
+    answer:
+      'Siempre que sea posible, sí. Buscamos hospedar a todo el equipo y staff juntos — mismo hotel o mismo piso — para que los tiempos, las comidas y la logística funcionen como una sola unidad.',
+  },
+  {
+    question: '¿Pueden adaptar las comidas a las necesidades de los deportistas?',
+    answer:
+      'Coordinamos con el hotel o proveedores los horarios y tipos de comida acordes a los horarios de partido y a los requerimientos que nos indique el cuerpo técnico. Los planes nutricionales específicos los define tu equipo; nosotros nos encargamos de que la logística los haga posibles.',
+  },
+  {
+    question: '¿Qué pasa si un atleta se lesiona durante el viaje?',
+    answer:
+      'El documento de contingencias incluye, cuando aplica, contactos médicos y de atención local acordados antes de salir. Durante el torneo estamos disponibles 24/7 para coordinar traslados, cambios de reserva o lo que la situación requiera. La atención médica la brindan los profesionales de salud; nosotros resolvemos la logística alrededor.',
+  },
+  {
+    question: '¿Pueden facturar a razón social del club?',
+    answer:
+      'Sí. Emitimos comprobantes y facturas a la razón social del club, con todo desglosado. Lo acordamos antes de reservar.',
+  },
+  {
+    question: '¿Trabajan torneos internacionales?',
+    answer:
+      'Sí. Armamos logística para torneos nacionales e internacionales. Para destinos fuera de México te apoyamos con los requisitos de documentación y los tiempos a prever; los trámites migratorios de cada integrante son responsabilidad de cada quien.',
+  },
+  {
+    question: '¿Con cuánta anticipación conviene contratarlos?',
+    answer:
+      'Un torneo de fin de semana se arma mejor con 30-45 días de anticipación. Entre más tiempo tengamos, mejores condiciones de hospedaje y vuelos conseguimos. Si el torneo es sobre la hora, también entramos — solo cambia el margen.',
+  },
+];
 ---
 
+<!-- noindex se mantiene hasta que Roberto valide el copy DRAFT (pricing, diferenciador, FAQ). -->
 <BaseLayout title={page.title} description={page.description} noindex={true}>
   <Nav />
+
   <main id="inicio">
+    <!-- 1. Hero -->
+    <Section class="flex min-h-screen items-center">
+      <Container>
+        <div class="max-w-4xl">
+          <Eyebrow>Equipos deportivos privados</Eyebrow>
+          <Heading as="h1" size="display-lg" class="mt-4 font-bold leading-tight">
+            Los atletas llegan descansados. Nosotros movemos al equipo.
+          </Heading>
+          <p class="mt-6 max-w-3xl text-body-lg text-ink-primary-dark/70">
+            Armamos la logística completa del club para torneos nacionales e
+            internacionales. Vuelos, hospedaje, traslados, tiempos de descanso,
+            equipamiento — todo calculado para que el equipo llegue en condiciones de
+            competir y ganar.
+          </p>
+          <div class="mt-9">
+            <Button variant="primary" href="/contacto">Pide cotización →</Button>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 2. ¿Es tu caso? -->
     <Section>
       <Container>
-        <Heading as="h1" size="h1">Equipos deportivos</Heading>
+        <div class="max-w-3xl">
+          <Eyebrow>Buyer persona</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">¿Te suena familiar?</Heading>
+        </div>
+        <div class="mt-12 max-w-3xl">
+          <ChecklistItem items={checks} />
+          <p class="mt-8 text-body-md text-ink-primary-dark/70">
+            Si asentiste a tres o más, estamos para resolverlo.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 3. Qué entregamos -->
+    <Section variant="elevated">
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Servicio</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">El servicio completo.</Heading>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {deliverables.map((d) => <DeliverableCard {...d} />)}
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 4. Cómo cotizamos -->
+    <Section>
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Pricing</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            ¿Cuánto cuesta? Depende del torneo.
+          </Heading>
+          {/* DRAFT (Sesión 2) — párrafo de pricing on-brand, validar con Roberto. */}
+          <p class="mt-6 max-w-3xl text-body-lg text-ink-primary-dark/70">
+            El costo de mover un equipo a un torneo depende de a dónde van, por cuánto
+            tiempo y cuántos viajan. Cobramos un fee por armar y operar la logística —
+            transparente y desglosado — no una comisión oculta en tus hoteles o vuelos.
+            En la propuesta formal ves exactamente en qué se va cada peso.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 5. Logística pensada para competir (diferenciador) -->
+    <Section variant="elevated">
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Diferenciador</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            El equipo compite mejor cuando no piensa en logística.
+          </Heading>
+          {/* DRAFT (Sesión 2) — párrafo diferenciador on-brand, validar con Roberto. */}
+          <p class="mt-6 text-body-lg text-ink-primary-dark/70">
+            Un equipo que llega cansado o desincronizado compite por debajo de su nivel,
+            por bueno que sea. Por eso no armamos el viaje solo para que salga barato: lo
+            armamos para que el equipo llegue en condiciones de ganar. Cada decisión de
+            logística se toma pensando en el rendimiento en cancha:
+          </p>
+        </div>
+        <div class="mt-12 max-w-3xl">
+          <ChecklistItem items={differentiatorBullets} />
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 6. Proceso -->
+    <Section>
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Proceso</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            De la cotización al regreso del equipo.
+          </Heading>
+        </div>
+        <div class="mt-12 max-w-3xl">
+          <Timeline steps={fullProcess} />
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 7. Casos relevantes -->
+    <Section variant="elevated">
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Casos</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">Ya lo hemos hecho.</Heading>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          {
+            sportCases.map((c) => (
+              <Card>
+                <div
+                  class="aspect-video w-full rounded-md bg-divider-dark"
+                  role="img"
+                  aria-label={c.imageAlt ?? `Imagen del caso ${c.title} (pendiente)`}
+                />
+                <Heading as="h3" size="h3" class="mt-6">{c.title}</Heading>
+                <p class="mt-3 text-body-md text-ink-primary-dark/70">{c.highlights}</p>
+              </Card>
+            ))
+          }
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 8. FAQ -->
+    <Section>
+      <Container>
+        <div class="max-w-3xl">
+          <Eyebrow>Preguntas frecuentes</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">Lo que nos preguntan.</Heading>
+        </div>
+        <div class="mt-12 max-w-3xl">
+          <FAQ items={faqItems} />
+        </div>
+      </Container>
+    </Section>
+
+    <!-- 9. CTA final -->
+    <Section variant="inverse">
+      <Container class="text-center">
+        <div class="mx-auto max-w-3xl">
+          <Heading as="h2" size="display-md">¿Próximo torneo en el calendario?</Heading>
+          <p class="mt-6 text-body-lg text-ink-primary-light/70">
+            Coordinemos con tiempo. Un torneo de un fin de semana se arma mejor con 30-45
+            días de anticipación.
+          </p>
+          <div class="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+            <Button variant="primary" href="/contacto">Pedir cotización →</Button>
+            <Button
+              variant="ghost"
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              O escríbenos por WhatsApp →
+            </Button>
+          </div>
+        </div>
       </Container>
     </Section>
   </main>
+
   <Footer />
 </BaseLayout>

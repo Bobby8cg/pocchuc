@@ -29,6 +29,8 @@ export interface BusinessData {
     sublabel: string;
   }>;
   process: Array<{ number: string; title: string; body: string }>;
+  // Proceso operativo de 10 pasos, reutilizado por /grupos-escolares y /equipos-deportivos.
+  fullProcess: Array<{ number: string; title: string; body: string }>;
   aboutParagraphs: string[];
   services: Array<{
     slug: string; // "grupos-escolares" | "equipos-deportivos" | "ejecutivos"
@@ -117,6 +119,59 @@ export const business: BusinessData = {
       number: "04",
       title: "Te acompañamos",
       body: "Hub digital con todo el itinerario, documento de contingencias, y soporte vía WhatsApp durante el viaje.",
+    },
+  ],
+  // DRAFT (Sesión 2) — proceso de 10 pasos redactado on-brand, pendiente de validar con Roberto.
+  fullProcess: [
+    {
+      number: "01",
+      title: "Llamada de descubrimiento",
+      body: "30 minutos para entender destino, fechas, número de personas, presupuesto y no-negociables. Sin compromiso.",
+    },
+    {
+      number: "02",
+      title: "Propuesta formal",
+      body: "En 48 horas te entregamos 2-3 opciones de hospedaje, presupuesto desglosado y un preview del hub digital. Express en 24 h por $500 MXN adicionales.",
+    },
+    {
+      number: "03",
+      title: "Ajustes y confirmación",
+      body: "Revisamos la propuesta juntos, afinamos lo que haga falta y cerramos la opción definitiva.",
+    },
+    {
+      number: "04",
+      title: "Anticipo y reservas en firme",
+      body: "Con la propuesta firmada y el anticipo, bloqueamos hospedaje, vuelos y traslados con comprobantes oficiales.",
+    },
+    {
+      number: "05",
+      title: "Recolección de pagos",
+      body: "Si aplica depósito directo de padres o integrantes, cada quien paga su parte y recibe su comprobante. El coordinador no carga la colecta.",
+    },
+    {
+      number: "06",
+      title: "Hub digital personalizado",
+      body: "Armamos el link con todo el viaje — itinerario, vuelos, mapas, contactos y QR de boarding — con la identidad del grupo.",
+    },
+    {
+      number: "07",
+      title: "Documento de contingencias",
+      body: "Definimos protocolos para los qué-pasa-si: vuelo perdido, enfermedad, falla de proveedor. Con contactos de emergencia por rol.",
+    },
+    {
+      number: "08",
+      title: "Briefing previo al viaje",
+      body: "Repasamos contigo el itinerario completo y resolvemos dudas antes de salir. Todos saben qué esperar.",
+    },
+    {
+      number: "09",
+      title: "Soporte durante el viaje",
+      body: "Acompañamiento por WhatsApp 24/7 mientras el grupo está fuera. Cualquier cambio, lo resolvemos en el momento.",
+    },
+    {
+      number: "10",
+      title: "Cierre y retroalimentación",
+      body: "Al regreso, cerramos cuentas, entregamos facturas pendientes y escuchamos qué mejorar para el próximo viaje.",
     },
   ],
   aboutParagraphs: [
