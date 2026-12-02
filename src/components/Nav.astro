@@ -24,9 +24,20 @@ const links = [...serviceLinks, ...fixedLinks];
 
 <header class="sticky top-0 z-50 border-b border-divider-dark bg-surface-base-dark/90 backdrop-blur">
   <nav class="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4" aria-label="Principal">
-    <!-- Logo placeholder (texto; se sustituye por el SVG real después) -->
-    <a href="/" class="flex items-center gap-2 text-h4 font-bold tracking-tight text-ink-primary-dark">
-      <span>{business.brand.name}</span>
+    <!-- Logo: lockup horizontal a color, variante "-dark" (= wordmark crema,
+         pensada para fondo oscuro; el nav es azul profundo). El SVG master es
+         cuadrado y trae mucho aire vertical, así que lo mostramos en una caja
+         de alto fijo con object-cover para recortar ese vacío SIN mutar el
+         archivo original de marca. -->
+    <a href="/" class="block h-[40px] w-[150px] shrink-0">
+      <img
+        src="/brand/logo-horizontal-color-dark.svg"
+        alt="Agencias Poc Chuc"
+        width="150"
+        height="40"
+        class="h-full w-full object-cover object-center"
+        decoding="async"
+      />
     </a>
 
     <!-- Links desktop -->
@@ -83,7 +94,16 @@ const links = [...serviceLinks, ...fixedLinks];
     aria-label="Menú de navegación"
   >
     <div class="flex items-center justify-between border-b border-divider-dark px-6 py-4">
-      <span class="text-h4 font-bold tracking-tight text-ink-primary-dark">{business.brand.name}</span>
+      <a href="/" class="block h-[36px] w-[136px] shrink-0">
+        <img
+          src="/brand/logo-horizontal-color-dark.svg"
+          alt="Agencias Poc Chuc"
+          width="136"
+          height="36"
+          class="h-full w-full object-cover object-center"
+          decoding="async"
+        />
+      </a>
       <button
         id="nav-close"
         type="button"

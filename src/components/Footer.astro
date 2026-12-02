@@ -8,7 +8,19 @@ const { brand, credentials, contact, services } = business;
   <div class="mx-auto grid max-w-[1200px] gap-9 px-6 py-11 md:grid-cols-3">
     <!-- Columna 1: Marca -->
     <div class="flex flex-col gap-3">
-      <span class="text-h4 font-bold tracking-tight">{brand.name}</span>
+      <!-- Logo monocromo "-dark" (= crema) para el footer azul profundo:
+           tono sobrio, sin el naranja del nav. object-cover recorta el aire
+           vertical del master cuadrado sin tocar el SVG original. -->
+      <a href="/" class="block h-[48px] w-[180px]">
+        <img
+          src="/brand/logo-horizontal-mono-dark.svg"
+          alt="Agencias Poc Chuc"
+          width="180"
+          height="48"
+          class="h-full w-full object-cover object-left"
+          decoding="async"
+        />
+      </a>
       <p class="text-body-sm font-medium text-accent-primary">{brand.tagline}</p>
       <p class="max-w-xs text-body-sm text-ink-primary-dark/70">
         {brand.description}

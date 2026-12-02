@@ -1,3 +1,16 @@
+// ── Paleta oficial Poc Chuc ──────────────────────────────────────────────
+// Capa 1: PRIMITIVOS. Colores de marca con nombre propio, tomados de los
+// logos vectorizados (public/brand/). Úsalos directamente solo para casos
+// puntuales de marca; para UI general preferir los semánticos de abajo.
+const primitives = {
+  'pocchuc-cream': '#ECDFC6',      // crema principal (texto sobre azul, fondos claros)
+  'pocchuc-cream-dark': '#DBD6C1', // crema apagado (superficies/divisores claros)
+  'pocchuc-blue': '#1A2238',       // azul profundo (fondo oscuro, texto sobre claro)
+  'pocchuc-blue-light': '#2B3451', // azul elevado (superficies/divisores oscuros)
+  'pocchuc-orange': '#FF6216',     // naranja acento (CTA, highlights)
+  'pocchuc-orange-dark': '#C84B31',// naranja hover/activo
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
@@ -5,24 +18,32 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Capa 1 — primitivos expuestos por nombre (pocchuc-*)
+        ...primitives,
+
+        // Capa 2 — SEMÁNTICOS. Mismos nombres de siempre (surface/ink/accent/
+        // divider) para no romper componentes; solo cambian los valores que
+        // resuelven, ahora apuntando a los primitivos de marca.
         // Surfaces
-        'surface-base-light': '#FAF8F5',
-        'surface-base-dark': '#0A1F26',
-        'surface-elevated-light': '#FFFFFF',
-        'surface-elevated-dark': '#152B33',
+        'surface-base-light': primitives['pocchuc-cream'],
+        'surface-base-dark': primitives['pocchuc-blue'],
+        'surface-elevated-light': primitives['pocchuc-cream-dark'],
+        'surface-elevated-dark': primitives['pocchuc-blue-light'],
         // Ink
-        'ink-primary-light': '#0A1F26',
-        'ink-primary-dark': '#FAF8F5',
+        'ink-primary-light': primitives['pocchuc-blue'],
+        'ink-primary-dark': primitives['pocchuc-cream'],
+        'ink-muted-light': 'rgba(26, 34, 56, 0.7)',   // pocchuc-blue @ 70%
+        'ink-muted-dark': 'rgba(236, 223, 198, 0.7)', // pocchuc-cream @ 70%
         // Accents
-        'accent-primary': '#E8862B',
-        'accent-primary-hover': '#C84B31',
-        // Status
+        'accent-primary': primitives['pocchuc-orange'],
+        'accent-primary-hover': primitives['pocchuc-orange-dark'],
+        // Status (fuera de la marca Poc Chuc; se conservan)
         'status-success': '#2F5D3A',
         'status-warning': '#C97B1F',
         'status-error': '#B23A2E',
         // Dividers
-        'divider-light': '#E5E2DC',
-        'divider-dark': '#1F3842',
+        'divider-light': primitives['pocchuc-cream-dark'],
+        'divider-dark': primitives['pocchuc-blue-light'],
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],

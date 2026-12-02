@@ -36,14 +36,25 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services,
               class="h-full w-full object-cover"
             />
           ) : (
-            <div class="h-full w-full bg-gradient-to-br from-surface-base-dark via-[#123039] to-[#1f3842]" />
+            <div class="h-full w-full bg-gradient-to-br from-surface-base-dark via-pocchuc-blue-light to-surface-base-dark" />
           )
         }
         <!-- Scrim izquierdo (legibilidad del texto) + glow cálido + blend inferior. -->
         <div class="absolute inset-0 bg-gradient-to-r from-surface-base-dark/85 via-surface-base-dark/40 to-transparent"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_25%,rgba(232,134,43,0.12),transparent_60%)]"></div>
+        <!-- Glow cálido en el acento oficial pocchuc-orange (#FF6216 = 255,98,22). -->
+        <div class="absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_25%,rgba(255,98,22,0.12),transparent_60%)]"></div>
         <div class="absolute inset-0 bg-gradient-to-b from-surface-base-dark/20 via-transparent to-surface-base-dark"></div>
       </div>
+
+      <!-- Mark decorativo de marca: variante "mark-color-light" = disco crema,
+           legible sobre el hero azul. Sutil (opacidad baja), oculto en móvil
+           para no competir con el texto. Puramente decorativo. -->
+      <img
+        src="/brand/logo-mark-color-light.svg"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute right-6 top-1/2 -z-10 hidden w-[180px] -translate-y-1/2 opacity-[0.12] md:block lg:right-16 lg:w-[220px]"
+      />
 
       <Container class="relative">
         <div class="max-w-4xl">
