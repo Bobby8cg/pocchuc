@@ -8,16 +8,16 @@ const { brand, credentials, contact, services } = business;
   <div class="mx-auto grid max-w-[1200px] gap-9 px-6 py-11 md:grid-cols-3">
     <!-- Columna 1: Marca -->
     <div class="flex flex-col gap-3">
-      <!-- Logo monocromo "-dark" (= crema) para el footer azul profundo:
-           tono sobrio, sin el naranja del nav. object-cover recorta el aire
-           vertical del master cuadrado sin tocar el SVG original. -->
-      <a href="/" class="block h-[48px] w-[180px]">
+      <!-- Logo: wordmark completo "dark-transparente" (tinta crema + naranja)
+           para el footer navy. Es un lockup proporcionado: se escala por
+           altura, sin recortes. -->
+      <a href="/" class="inline-block">
         <img
-          src="/brand/logo-horizontal-mono-dark.svg"
-          alt="Agencias Poc Chuc"
-          width="180"
-          height="48"
-          class="h-full w-full object-cover object-left"
+          src="/brand/02-wordmark-dark-transparente.svg"
+          alt="Poc Chuc — Agencia de viajes"
+          width="99"
+          height="56"
+          class="h-14 w-auto"
           decoding="async"
         />
       </a>

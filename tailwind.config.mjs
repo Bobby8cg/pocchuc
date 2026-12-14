@@ -3,12 +3,13 @@
 // logos vectorizados (public/brand/). Úsalos directamente solo para casos
 // puntuales de marca; para UI general preferir los semánticos de abajo.
 const primitives = {
-  'pocchuc-cream': '#ECDFC6',      // crema principal (texto sobre azul, fondos claros)
-  'pocchuc-cream-dark': '#DBD6C1', // crema apagado (superficies/divisores claros)
-  'pocchuc-blue': '#1A2238',       // azul profundo (fondo oscuro, texto sobre claro)
-  'pocchuc-blue-light': '#2B3451', // azul elevado (superficies/divisores oscuros)
-  'pocchuc-orange': '#FF6216',     // naranja acento (CTA, highlights)
-  'pocchuc-orange-dark': '#C84B31',// naranja hover/activo
+  'pocchuc-blue': '#1A2238',       // navy principal (fondos, texto sobre cream)
+  'pocchuc-cream': '#ECDFC6',      // cream principal (fondo del isotipo-cream)
+  'pocchuc-cream-dark': '#DBD6C1', // cream oscurecido (hovers/bordes)
+  'pocchuc-orange': '#FF6216',     // naranja acento (sol del isotipo, CTAs)
+  // Derivados TBD — pendientes de aprobación (NO exponer todavía):
+  // 'pocchuc-orange-dark': '#C84B31',
+  // 'pocchuc-blue-light':  '#2B3451',
 };
 
 /** @type {import('tailwindcss').Config} */
@@ -28,7 +29,9 @@ export default {
         'surface-base-light': primitives['pocchuc-cream'],
         'surface-base-dark': primitives['pocchuc-blue'],
         'surface-elevated-light': primitives['pocchuc-cream-dark'],
-        'surface-elevated-dark': primitives['pocchuc-blue-light'],
+        // Interino: navy "elevado" derivado SOLO de los colores aprobados.
+        // TODO: reemplazar por pocchuc-blue-light (#2B3451) cuando se apruebe.
+        'surface-elevated-dark': 'color-mix(in srgb, #1A2238 92%, #ECDFC6)',
         // Ink
         'ink-primary-light': primitives['pocchuc-blue'],
         'ink-primary-dark': primitives['pocchuc-cream'],
@@ -36,17 +39,24 @@ export default {
         'ink-muted-dark': 'rgba(236, 223, 198, 0.7)', // pocchuc-cream @ 70%
         // Accents
         'accent-primary': primitives['pocchuc-orange'],
-        'accent-primary-hover': primitives['pocchuc-orange-dark'],
+        // Interino: naranja oscurecido hacia el navy (ambos aprobados).
+        // TODO: reemplazar por pocchuc-orange-dark (#C84B31) cuando se apruebe.
+        'accent-primary-hover': 'color-mix(in srgb, #FF6216 85%, #1A2238)',
         // Status (fuera de la marca Poc Chuc; se conservan)
         'status-success': '#2F5D3A',
         'status-warning': '#C97B1F',
         'status-error': '#B23A2E',
         // Dividers
         'divider-light': primitives['pocchuc-cream-dark'],
-        'divider-dark': primitives['pocchuc-blue-light'],
+        // Interino: navy aclarado hacia cream (ambos aprobados).
+        // TODO: reemplazar por pocchuc-blue-light (#2B3451) cuando se apruebe.
+        'divider-dark': 'color-mix(in srgb, #1A2238 86%, #ECDFC6)',
       },
       fontFamily: {
+        // Body, UI, nav
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],
+        // Headlines, hero, wordmark (serif de marca)
+        display: ['Fraunces', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
       },
       fontSize: {
         'display-xl': ['72px', { lineHeight: '80px', letterSpacing: '-0.02em', fontWeight: '700' }],

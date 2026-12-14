@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Agencias Poc Chuc">
-  <rect width="1200" height="630" fill="#0A1F26"/>
-  <!-- Símbolo -->
-  <g transform="translate(120 235)">
-    <circle cx="80" cy="80" r="80" fill="#E8862B"/>
-    <polygon points="80,52 108,122 52,122" fill="#0A1F26"/>
-  </g>
-  <!-- Texto -->
-  <text x="340" y="300" font-family="Inter, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#FAF8F5">Agencias Poc Chuc</text>
-  <text x="340" y="372" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34" font-weight="400" fill="#E8862B">Viajar bien no es suerte. Depende de quién lo arme.</text>
-  <text x="340" y="430" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#FAF8F5" opacity="0.6">Viajes de deber · Guadalajara, México</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Poc Chuc">
+  <!-- TODO Fase 2: reemplazar por una OG basada en el ISOLOGO cuando se vectorice.
+       (Fuente de respaldo; la OG servida es og-default.png.) -->
+  <rect width="1200" height="630" fill="#1A2238"/>
+  <text x="600" y="296" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="112" font-weight="600" fill="#ECDFC6">Poc Chuc</text>
+  <text x="600" y="368" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#FF6216">Viajar bien no es suerte. Depende de quién lo arme.</text>
+  <text x="600" y="426" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#ECDFC6" opacity="0.6">Viajes de deber · Guadalajara, México</text>
 </svg>

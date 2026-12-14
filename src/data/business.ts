@@ -79,7 +79,7 @@ export interface BusinessData {
 
 export const business: BusinessData = {
   brand: {
-    name: "Agencias Poc Chuc",
+    name: "Poc Chuc",
     shortName: "Poc Chuc",
     tagline: "Viajar bien no es suerte. Depende de quién lo arme.",
     manifesto: "Armamos los viajes que no eliges pero tienes que hacer sí o sí — competencias, trabajo, obligaciones familiares — para que lleguen como reloj suizo.",
@@ -183,7 +183,7 @@ export const business: BusinessData = {
   ],
   aboutParagraphs: [
     "Hay viajes que no eliges hacer, pero tienes que hacer sí o sí. Un torneo escolar fuera de la ciudad. Un ejecutivo que presenta en otra plaza. Una boda de prima a la que no puedes faltar. Esos viajes no son escape — son compromiso. Y cada hora que gastas armándolos es una hora que no le dedicas a lo que sí es tu trabajo.",
-    "Agencias Poc Chuc existe para resolverlos. Te entregamos el viaje completo listo para ejecutar: vuelos, hospedaje, traslados, actividades y un hub digital con todo lo que necesitas en la mano. Tú firmas y supervisas. Nosotros operamos.",
+    "Poc Chuc existe para resolverlos. Te entregamos el viaje completo listo para ejecutar: vuelos, hospedaje, traslados, actividades y un hub digital con todo lo que necesitas en la mano. Tú firmas y supervisas. Nosotros operamos.",
   ],
   // PLACEHOLDER (Sesión 2) — fotografía stock de Unsplash (licencia libre, sin
   // atribución obligatoria) para marcar los slots de imagen. Reemplazar por las
@@ -320,7 +320,7 @@ export const business: BusinessData = {
       description: "Instituto de Ciencias, Lobos Rugby y más. Viajes reales con logística completa y hubs digitales personalizados.",
     },
     sobre: {
-      title: "Sobre Agencias Poc Chuc y Roberto Calderón",
+      title: "Sobre Poc Chuc y Roberto Calderón",
       description: "Nacimos ayudando a amigos a viajar bien. Hoy agencia profesional certificada IATA #33520476 vía Fora Travel. Desde Guadalajara.",
     },
     contacto: {
@@ -329,11 +329,11 @@ export const business: BusinessData = {
     },
     "aviso-de-privacidad": {
       title: "Aviso de privacidad",
-      description: "Aviso de privacidad de Agencias Poc Chuc.",
+      description: "Aviso de privacidad de Poc Chuc.",
     },
     terminos: {
       title: "Términos y condiciones",
-      description: "Términos y condiciones de Agencias Poc Chuc.",
+      description: "Términos y condiciones de Poc Chuc.",
     },
   },
 };

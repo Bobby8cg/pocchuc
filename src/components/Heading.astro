@@ -25,8 +25,13 @@ const sizeClasses: Record<string, string> = {
   h3: 'text-h3',
   h4: 'text-h4',
 };
+
+// Headlines grandes en Fraunces (serif de marca); h3/h4 (títulos de UI/cards)
+// se quedan en Inter para mejor legibilidad en tamaños chicos.
+const displaySizes = new Set(['display-xl', 'display-lg', 'display-md', 'h1', 'h2']);
+const fontClass = displaySizes.has(size) ? 'font-display' : 'font-sans';
 ---
 
-<Tag class:list={[sizeClasses[size], className]}>
+<Tag class:list={[sizeClasses[size], fontClass, className]}>
   <slot />
 </Tag>

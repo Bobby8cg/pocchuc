@@ -36,7 +36,7 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services,
               class="h-full w-full object-cover"
             />
           ) : (
-            <div class="h-full w-full bg-gradient-to-br from-surface-base-dark via-pocchuc-blue-light to-surface-base-dark" />
+            <div class="h-full w-full bg-gradient-to-br from-surface-base-dark via-surface-elevated-dark to-surface-base-dark" />
           )
         }
         <!-- Scrim izquierdo (legibilidad del texto) + glow cálido + blend inferior. -->
@@ -46,14 +46,16 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services,
         <div class="absolute inset-0 bg-gradient-to-b from-surface-base-dark/20 via-transparent to-surface-base-dark"></div>
       </div>
 
-      <!-- Mark decorativo de marca: variante "mark-color-light" = disco crema,
-           legible sobre el hero azul. Sutil (opacidad baja), oculto en móvil
-           para no competir con el texto. Puramente decorativo. -->
+      <!-- Isotipo decorativo (templo + sol), variante "dark-transparente" =
+           arte crema/naranja, legible sobre el hero navy. Sutil y oculto en
+           móvil para no competir con el texto. Puramente decorativo.
+           TODO Fase 2: el hero es el lugar natural del IMAGOTIPO (icono +
+           wordmark en línea) cuando se vectorice; valorar usarlo aquí. -->
       <img
-        src="/brand/logo-mark-color-light.svg"
+        src="/brand/01-isotipo-dark-transparente.svg"
         alt=""
         aria-hidden="true"
-        class="pointer-events-none absolute right-6 top-1/2 -z-10 hidden w-[180px] -translate-y-1/2 opacity-[0.12] md:block lg:right-16 lg:w-[220px]"
+        class="pointer-events-none absolute right-6 top-1/2 -z-10 hidden w-[200px] -translate-y-1/2 opacity-[0.10] md:block lg:right-16 lg:w-[260px]"
       />
 
       <Container class="relative">
