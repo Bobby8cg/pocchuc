@@ -39,11 +39,13 @@ const {
     <meta name="theme-color" content="#1A2238" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Favicon (interino): temple/isotipo actual.
-         TODO Fase 2: regenerar favicon.svg + favicon.ico + apple-touch-icon
-         desde el ISOLOGO cuando se vectorice (03/04 aún pendientes). -->
+    <!-- Favicon: generado desde el emblema (sello circular) con
+         scripts/build-favicons.mjs. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Fonts: Fraunces (display/serif de marca) 400–700 + Inter (body) 300–700 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
