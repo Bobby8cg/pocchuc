@@ -88,16 +88,7 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services 
             data-reveal
             style="--reveal-delay:340ms"
           >
-            <Button
-              variant="primary"
-              href="/contacto"
-              class="group hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-primary/25"
-            >
-              Cotiza tu viaje
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
-              </svg>
-            </Button>
+            <Button variant="primary" href="/contacto" icon="plane">Cotiza tu viaje</Button>
             <Button variant="ghost" href="#como-trabajamos">Ver cómo trabajamos ↓</Button>
           </div>
 
@@ -317,7 +308,7 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services 
             $500 MXN adicionales al total.
           </p>
           <div class="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-            <Button variant="primary" href="/contacto">Cotiza tu viaje →</Button>
+            <Button variant="primary" href="/contacto" icon="plane">Cotiza tu viaje</Button>
             <Button
               variant="ghost"
               href={contact.whatsappUrl}

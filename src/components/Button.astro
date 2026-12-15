@@ -6,6 +6,8 @@ export interface Props {
   type?: 'button' | 'submit' | 'reset';
   target?: string;
   rel?: string;
+  /** Ícono opcional al final del botón. 'plane' = avión que "despega" en hover. */
+  icon?: 'plane';
   class?: string;
 }
 const {
@@ -15,11 +17,13 @@ const {
   type = 'button',
   target,
   rel,
+  icon,
   class: className = '',
 } = Astro.props;
 
+// 'group' permite animar el ícono en hover desde el botón padre.
 const base =
-  'inline-flex items-center justify-center gap-2 font-semibold text-button rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base-dark';
+  'group inline-flex items-center justify-center gap-2 font-semibold text-button rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base-dark';
 
 const sizes: Record<string, string> = {
   md: 'px-5 py-3',
@@ -33,17 +37,31 @@ const variants: Record<string, string> = {
   ghost: 'text-accent-primary hover:underline',
 };
 
-const classes = [base, sizes[size], variants[variant], className];
+// Elevación premium cuando el botón lleva el avión (CTAs de conversión).
+const iconLift =
+  icon === 'plane' ? 'hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-primary/25' : '';
+
+const classes = [base, sizes[size], variants[variant], iconLift, className];
 ---
 
 {
   href ? (
     <a href={href} target={target} rel={rel} class:list={classes}>
       <slot />
+      {icon === 'plane' && (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
+        </svg>
+      )}
     </a>
   ) : (
     <button type={type} class:list={classes}>
       <slot />
+      {icon === 'plane' && (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
+        </svg>
+      )}
     </button>
   )
 }
