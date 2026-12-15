@@ -12,6 +12,12 @@ import { business } from '../data/business';
 
 const { brand, pages, contact, stats, cases, process, aboutParagraphs, services } =
   business;
+
+// Título del hero en dos partes: la primera queda fija y la segunda recibe el
+// efecto "ghost type" (se teclea sobre un texto fantasma).
+const [heroLine1Raw, ...heroRest] = brand.tagline.split('. ');
+const heroLine1 = `${heroLine1Raw}.`;
+const heroLine2 = heroRest.join('. ');
 ---
 
 <BaseLayout
@@ -70,7 +76,11 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services 
             data-reveal
             style="--reveal-delay:100ms"
           >
-            <Fragment set:html={brand.tagline.replace('. ', '.<br />')} />
+            <span>{heroLine1}</span><br />
+            <span class="ghosttype" data-ghosttype aria-label={heroLine2}>
+              <span class="ghosttype__ghost" aria-hidden="true">{heroLine2}</span>
+              <span class="ghosttype__type" aria-hidden="true"></span>
+            </span>
           </Heading>
 
           <!-- Subtexto -->
@@ -126,6 +136,92 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services 
             v.removeAttribute('autoplay');
             v.pause();
           }
+        })();
+      </script>
+
+      <!-- Efecto "ghost type": la 2ª línea del título se teclea sobre un texto
+           fantasma. Fallback sin JS: el fantasma queda a opacidad completa y
+           se lee normal. Respeta prefers-reduced-motion (sin animación). -->
+      <style>
+        .ghosttype {
+          position: relative;
+          display: inline-block;
+        }
+        .ghosttype__ghost {
+          opacity: 1;
+          transition: opacity 0.3s ease;
+        }
+        .ghosttype.is-animating .ghosttype__ghost {
+          opacity: 0.14;
+        }
+        .ghosttype__type {
+          position: absolute;
+          inset: 0;
+          white-space: pre-wrap;
+          color: inherit;
+        }
+        .ghosttype.is-animating .ghosttype__type::after {
+          content: "";
+          display: inline-block;
+          width: 0.06em;
+          height: 0.92em;
+          margin-left: 0.04em;
+          background: #ff6216;
+          vertical-align: text-bottom;
+          animation: ghosttype-blink 1s step-end infinite;
+        }
+        .ghosttype.is-done .ghosttype__type::after {
+          animation: none;
+          opacity: 0;
+          transition: opacity 0.5s ease 0.4s;
+        }
+        @keyframes ghosttype-blink {
+          0%,
+          100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ghosttype.is-animating .ghosttype__ghost {
+            opacity: 0;
+          }
+          .ghosttype__type {
+            position: static;
+          }
+          .ghosttype.is-animating .ghosttype__type::after {
+            display: none;
+          }
+        }
+      </style>
+      <script is:inline>
+        (() => {
+          const el = document.querySelector('[data-ghosttype]');
+          if (!el) return;
+          const type = el.querySelector('.ghosttype__type');
+          const full = el.getAttribute('aria-label') || '';
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduce) {
+            el.classList.add('is-animating', 'is-done');
+            type.textContent = full;
+            return;
+          }
+          window.setTimeout(() => {
+            el.classList.add('is-animating');
+            let i = 0;
+            const tick = () => {
+              type.textContent = full.slice(0, i);
+              if (i < full.length) {
+                i += 1;
+                window.setTimeout(tick, 48);
+              } else {
+                el.classList.add('is-done');
+              }
+            };
+            tick();
+          }, 650);
         })();
       </script>
     </section>
