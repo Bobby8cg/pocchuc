@@ -82,7 +82,7 @@ export const business: BusinessData = {
     name: "Poc Chuc",
     shortName: "Poc Chuc",
     tagline: "Viajar bien no es suerte. Depende de quién lo arme.",
-    manifesto: "Armamos los viajes que no eliges pero tienes que hacer sí o sí — competencias, trabajo, obligaciones familiares — para que lleguen como reloj suizo.",
+    manifesto: "Los viajes que no eliges pero tienes que hacer, armados para que salgan como reloj suizo.",
     description: "Agencia de viajes boutique mexicana especialista en viajes de deber: competencias deportivas, viajes de trabajo recurrentes, obligaciones familiares y profesionales.",
     url: "https://pocchuc.mx",
   },
