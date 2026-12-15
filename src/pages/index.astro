@@ -51,13 +51,13 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services 
 
       <Container class="relative">
         <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <!-- Isotipo (símbolo de marca) sobre el headline -->
+          <!-- Emblema circular (sello secundario de marca) sobre el headline -->
           <img
-            src="/brand/01-isotipo-dark-transparente.svg"
+            src="/brand/03-emblema-dark-transparente.svg"
             alt="Poc Chuc"
-            width="128"
-            height="96"
-            class="mb-6 h-24 w-auto"
+            width="149"
+            height="112"
+            class="mb-6 h-[104px] w-auto sm:h-[120px]"
             decoding="async"
             data-reveal
           />
@@ -92,24 +92,26 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services 
             <Button variant="ghost" href="#como-trabajamos">Ver cómo trabajamos ↓</Button>
           </div>
 
-          <!-- Afiliación (logo Fora Travel en crema) + credencial real. -->
+          <!-- Afiliación: "Afiliados a [FORA]" (logo grande vs. el resto) +
+               credencial. Layout centrado y estable en todos los breakpoints:
+               la primera línea nunca se parte (whitespace-nowrap + justify-center). -->
           <div
-            class="mt-10 flex flex-col items-center gap-3"
+            class="mt-10 flex flex-col items-center gap-3 text-center"
             data-reveal
             style="--reveal-delay:460ms"
           >
-            <div class="flex items-center gap-2 text-body-sm text-ink-primary-dark/70">
-              <span>Afiliados a</span>
+            <div class="flex items-center justify-center gap-3 text-body-md text-ink-primary-dark/75">
+              <span class="whitespace-nowrap">Afiliados a</span>
               <img
                 src="/brand/fora-travel-cream.png"
                 alt="Fora Travel"
-                width="56"
-                height="20"
-                class="h-5 w-auto opacity-85"
+                width="99"
+                height="35"
+                class="h-[35px] w-auto opacity-90"
                 decoding="async"
               />
             </div>
-            <p class="text-caption uppercase tracking-wide text-ink-primary-dark/45">
+            <p class="text-caption uppercase text-ink-primary-dark/50">
               Agente de viaje certificado · IATA #{business.credentials.iataNumber}
             </p>
           </div>

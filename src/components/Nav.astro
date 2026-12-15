@@ -24,17 +24,18 @@ const links = [...serviceLinks, ...fixedLinks];
 
 <header class="sticky top-0 z-50 border-b border-divider-dark bg-surface-base-dark/90 backdrop-blur">
   <nav class="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4" aria-label="Principal">
-    <!-- Logo horizontal: wordmark "Poc Chuc" (variante "dark-transparente" =
-         crema/naranja sin fondo, para el nav navy). h-10 w-auto para no deformarlo.
+    <!-- Logo del header: logotype "Poc Chuc" (solo nombre, sin descriptor;
+         variante "dark-transparente" = crema sin fondo, para el nav navy).
+         Tamaño grande (44/52px) para presencia de marca.
          TODO Fase 2: cuando esté el imagotipo (icono + wordmark en línea),
-         evaluar reemplazar aquí el wordmark por el imagotipo. -->
+         evaluar reemplazar aquí el logotype por el imagotipo. -->
     <a href="/" class="block shrink-0">
       <img
-        src="/brand/02-wordmark-dark-transparente.svg"
+        src="/brand/02-logotype-dark-transparente.svg"
         alt="Poc Chuc"
-        width="71"
-        height="40"
-        class="h-10 w-auto"
+        width="92"
+        height="52"
+        class="h-[44px] w-auto sm:h-[52px]"
         decoding="async"
       />
     </a>
@@ -95,11 +96,11 @@ const links = [...serviceLinks, ...fixedLinks];
     <div class="flex items-center justify-between border-b border-divider-dark px-6 py-4">
       <a href="/" class="block shrink-0">
         <img
-          src="/brand/02-wordmark-dark-transparente.svg"
+          src="/brand/02-logotype-dark-transparente.svg"
           alt="Poc Chuc"
-          width="71"
-          height="40"
-          class="h-10 w-auto"
+          width="78"
+          height="44"
+          class="h-[44px] w-auto"
           decoding="async"
         />
       </a>
