@@ -23,7 +23,7 @@ const links = [...serviceLinks, ...fixedLinks];
 ---
 
 <header class="sticky top-0 z-50 border-b border-divider-dark bg-surface-base-dark/90 backdrop-blur">
-  <nav class="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4" aria-label="Principal">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 md:px-8 lg:px-12" aria-label="Principal">
     <!-- Logo del header: logotype "Poc Chuc" (solo nombre, sin descriptor;
          variante "dark-transparente" = crema sin fondo, para el nav navy).
          Tamaño grande (44/52px) para presencia de marca.
@@ -40,14 +40,15 @@ const links = [...serviceLinks, ...fixedLinks];
       />
     </a>
 
-    <!-- Links desktop -->
-    <ul class="hidden items-center gap-7 md:flex">
+    <!-- Links desktop: whitespace-nowrap para que ninguna etiqueta se parta
+         en dos líneas; gap-6 (24px) para separación cómoda sin apretar. -->
+    <ul class="hidden items-center gap-6 md:flex lg:gap-8">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
-              class="text-body-sm text-ink-primary-dark/80 transition-colors hover:text-accent-primary"
+              class="whitespace-nowrap text-body-sm text-ink-primary-dark/80 transition-colors hover:text-accent-primary"
             >
               {link.label}
             </a>
@@ -56,12 +57,17 @@ const links = [...serviceLinks, ...fixedLinks];
       }
     </ul>
 
-    <!-- CTA desktop -->
+    <!-- CTA desktop. OJO: en esta config 'py-2.5' = 40px (override), por eso
+         usamos px-5 py-3 (12px). Hover premium: leve elevación + sombra cálida
+         y el avión "despega" (translate). -->
     <a
       href="/contacto"
-      class="hidden rounded-md bg-accent-primary px-4 py-2.5 text-button text-surface-base-dark transition-colors hover:bg-accent-primary-hover md:inline-block"
+      class="group hidden shrink-0 items-center gap-2 rounded-md bg-accent-primary px-5 py-3 text-button text-surface-base-dark transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-primary-hover hover:shadow-lg hover:shadow-accent-primary/25 md:inline-flex"
     >
-      Cotiza tu viaje →
+      Cotiza tu viaje
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+        <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
+      </svg>
     </a>
 
     <!-- Burger (mobile) -->
@@ -129,9 +135,12 @@ const links = [...serviceLinks, ...fixedLinks];
       }
       <a
         href="/contacto"
-        class="mt-4 block rounded-md bg-accent-primary px-4 py-3 text-center text-button text-surface-base-dark hover:bg-accent-primary-hover"
+        class="group mt-4 flex items-center justify-center gap-2 rounded-md bg-accent-primary px-4 py-3 text-button text-surface-base-dark transition-all duration-200 hover:bg-accent-primary-hover hover:shadow-lg hover:shadow-accent-primary/25"
       >
-        Cotiza tu viaje →
+        Cotiza tu viaje
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
+        </svg>
       </a>
     </nav>
 </div>
