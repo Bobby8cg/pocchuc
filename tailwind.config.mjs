@@ -7,9 +7,8 @@ const primitives = {
   'pocchuc-cream': '#ECDFC6',      // cream principal (fondo del isotipo-cream)
   'pocchuc-cream-dark': '#DBD6C1', // cream oscurecido (hovers/bordes)
   'pocchuc-orange': '#FF6216',     // naranja acento (sol del isotipo, CTAs)
-  // Derivados TBD — pendientes de aprobación (NO exponer todavía):
-  // 'pocchuc-orange-dark': '#C84B31',
-  // 'pocchuc-blue-light':  '#2B3451',
+  'pocchuc-orange-dark': '#C84B31',// naranja hover/activo (aprobado)
+  'pocchuc-blue-light': '#2B3451', // navy elevado: superficies/divisores oscuros (aprobado)
 };
 
 /** @type {import('tailwindcss').Config} */
@@ -29,9 +28,7 @@ export default {
         'surface-base-light': primitives['pocchuc-cream'],
         'surface-base-dark': primitives['pocchuc-blue'],
         'surface-elevated-light': primitives['pocchuc-cream-dark'],
-        // Interino: navy "elevado" derivado SOLO de los colores aprobados.
-        // TODO: reemplazar por pocchuc-blue-light (#2B3451) cuando se apruebe.
-        'surface-elevated-dark': 'color-mix(in srgb, #1A2238 92%, #ECDFC6)',
+        'surface-elevated-dark': primitives['pocchuc-blue-light'],
         // Ink
         'ink-primary-light': primitives['pocchuc-blue'],
         'ink-primary-dark': primitives['pocchuc-cream'],
@@ -39,18 +36,14 @@ export default {
         'ink-muted-dark': 'rgba(236, 223, 198, 0.7)', // pocchuc-cream @ 70%
         // Accents
         'accent-primary': primitives['pocchuc-orange'],
-        // Interino: naranja oscurecido hacia el navy (ambos aprobados).
-        // TODO: reemplazar por pocchuc-orange-dark (#C84B31) cuando se apruebe.
-        'accent-primary-hover': 'color-mix(in srgb, #FF6216 85%, #1A2238)',
+        'accent-primary-hover': primitives['pocchuc-orange-dark'],
         // Status (fuera de la marca Poc Chuc; se conservan)
         'status-success': '#2F5D3A',
         'status-warning': '#C97B1F',
         'status-error': '#B23A2E',
         // Dividers
         'divider-light': primitives['pocchuc-cream-dark'],
-        // Interino: navy aclarado hacia cream (ambos aprobados).
-        // TODO: reemplazar por pocchuc-blue-light (#2B3451) cuando se apruebe.
-        'divider-dark': 'color-mix(in srgb, #1A2238 86%, #ECDFC6)',
+        'divider-dark': primitives['pocchuc-blue-light'],
       },
       fontFamily: {
         // Body, UI, nav

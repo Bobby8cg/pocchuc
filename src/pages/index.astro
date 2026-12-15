@@ -10,7 +10,7 @@ import Eyebrow from '../components/Eyebrow.astro';
 import Card from '../components/Card.astro';
 import { business } from '../data/business';
 
-const { brand, pages, contact, stats, cases, process, aboutParagraphs, services, hero } =
+const { brand, pages, contact, stats, cases, process, aboutParagraphs, services } =
   business;
 ---
 
@@ -22,69 +22,94 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services,
   <Nav />
 
   <main>
-    <!-- 5.1 Hero full-bleed -->
-    <section id="inicio" class="relative flex min-h-screen items-center overflow-hidden">
-      <!-- Fondo: imagen con parallax (o degradado de marca como fallback). -->
+    <!-- 5.1 Hero full-bleed con video de fondo -->
+    <section id="inicio" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+      <!-- Fondo: video en loop (silenciado, autoplay) + overlay navy de marca.
+           El clip es B/N y de tono claro: se tiñe con capas navy para legibilidad
+           del texto crema y para integrarlo a la paleta. El póster (primer frame)
+           cubre la carga y el caso de prefers-reduced-motion. -->
       <div class="absolute inset-0 -z-10" aria-hidden="true">
-        {
-          hero.image ? (
-            <img
-              src={hero.image}
-              alt=""
-              data-parallax="0.12"
-              fetchpriority="high"
-              class="h-full w-full object-cover"
-            />
-          ) : (
-            <div class="h-full w-full bg-gradient-to-br from-surface-base-dark via-surface-elevated-dark to-surface-base-dark" />
-          )
-        }
-        <!-- Scrim izquierdo (legibilidad del texto) + glow cálido + blend inferior. -->
-        <div class="absolute inset-0 bg-gradient-to-r from-surface-base-dark/85 via-surface-base-dark/40 to-transparent"></div>
-        <!-- Glow cálido en el acento oficial pocchuc-orange (#FF6216 = 255,98,22). -->
-        <div class="absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_25%,rgba(255,98,22,0.12),transparent_60%)]"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-surface-base-dark/20 via-transparent to-surface-base-dark"></div>
+        <video
+          id="hero-video"
+          class="h-full w-full object-cover"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="/hero/hero-poster.jpg"
+        >
+          <source src="/hero/hero-bg.mp4" type="video/mp4" />
+        </video>
+        <!-- Tinte navy de marca (legibilidad + integración de paleta). -->
+        <div class="absolute inset-0 bg-surface-base-dark/75"></div>
+        <!-- Glow cálido en el acento oficial pocchuc-orange (#FF6216). -->
+        <div class="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_38%,rgba(255,98,22,0.12),transparent_70%)]"></div>
+        <!-- Blend superior/inferior hacia el navy sólido. -->
+        <div class="absolute inset-0 bg-gradient-to-b from-surface-base-dark/70 via-transparent to-surface-base-dark"></div>
       </div>
 
-      <!-- Isotipo decorativo (templo + sol), variante "dark-transparente" =
-           arte crema/naranja, legible sobre el hero navy. Sutil y oculto en
-           móvil para no competir con el texto. Puramente decorativo.
-           TODO Fase 2: el hero es el lugar natural del IMAGOTIPO (icono +
-           wordmark en línea) cuando se vectorice; valorar usarlo aquí. -->
-      <img
-        src="/brand/01-isotipo-dark-transparente.svg"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none absolute right-6 top-1/2 -z-10 hidden w-[200px] -translate-y-1/2 opacity-[0.10] md:block lg:right-16 lg:w-[260px]"
-      />
-
       <Container class="relative">
-        <div class="max-w-4xl">
+        <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <!-- Badge de categoría -->
+          <span
+            class="mb-6 inline-flex items-center gap-2 rounded-full border border-ink-primary-dark/15 bg-surface-base-dark/40 px-4 py-1.5 text-caption uppercase text-ink-primary-dark/80 backdrop-blur-md"
+            data-reveal
+          >
+            <span class="text-accent-primary">✦</span> Agencia de viajes de deber
+          </span>
+
+          <!-- Headline -->
           <Heading
             as="h1"
             size="display-md"
             class="font-bold leading-[1.05] sm:text-display-lg lg:text-display-xl"
             data-reveal
+            style="--reveal-delay:100ms"
           >
             <Fragment set:html={brand.tagline.replace('. ', '.<br />')} />
           </Heading>
+
+          <!-- Subtexto -->
           <p
             class="mt-6 max-w-2xl text-body-lg text-ink-primary-dark/80"
             data-reveal
-            style="--reveal-delay:120ms"
+            style="--reveal-delay:220ms"
           >
             {brand.manifesto}
           </p>
+
+          <!-- CTAs -->
           <div
-            class="mt-9 flex flex-col gap-4 sm:flex-row"
+            class="mt-9 flex flex-col items-center gap-4 sm:flex-row"
             data-reveal
-            style="--reveal-delay:240ms"
+            style="--reveal-delay:340ms"
           >
             <Button variant="primary" href="/contacto">Cotiza tu viaje →</Button>
             <Button variant="ghost" href="#como-trabajamos">Ver cómo trabajamos ↓</Button>
           </div>
+
+          <!-- Franja de confianza (real, sin social proof ficticio). -->
+          <p
+            class="mt-10 text-body-sm text-ink-primary-dark/60"
+            data-reveal
+            style="--reveal-delay:460ms"
+          >
+            Afiliados a {business.credentials.hostAgency} · Agentes certificados IATA #{business.credentials.iataNumber}
+          </p>
         </div>
       </Container>
+
+      <!-- prefers-reduced-motion: no reproducir el video (se queda el póster). -->
+      <script is:inline>
+        (() => {
+          const v = document.getElementById('hero-video');
+          if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            v.removeAttribute('autoplay');
+            v.pause();
+          }
+        })();
+      </script>
     </section>
 
     <!-- 5.2 Cómo trabajamos -->
