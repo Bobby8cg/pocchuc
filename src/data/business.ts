@@ -227,9 +227,8 @@ export const business: BusinessData = {
       ],
       cta: { label: "Ver cómo funciona →", href: "/equipos-deportivos" },
       featured: false,
-      image:
-        "https://images.unsplash.com/photo-1480099225005-2513c8947aec?auto=format&fit=crop&w=1200&q=72",
-      imageAlt: "Jugadores de rugby en una melé",
+      image: "/services/equipos-deportivos.jpg",
+      imageAlt: "Melé de rugby durante un partido",
     },
     {
       slug: "ejecutivos",
