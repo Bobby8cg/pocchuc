@@ -51,12 +51,11 @@ export interface BusinessData {
   cases: Array<{
     slug: string;
     tag: string;
-    title: string;
     client: string;
-    date?: string;
+    logo: string;
+    logoAlt: string;
     highlights: string;
-    image?: string; // placeholder por ahora
-    imageAlt?: string;
+    metric: string;
   }>;
   socialMedia: {
     instagram?: string;
@@ -249,36 +248,24 @@ export const business: BusinessData = {
   ],
   cases: [
     {
-      slug: "ciencias-torreon",
-      tag: "RUGBY ESCOLAR",
-      title: "Instituto de Ciencias · Torreón",
+      slug: "ciencias-rugby",
+      tag: "Rugby escolar",
       client: "Instituto de Ciencias",
-      date: "octubre 2026",
-      highlights: "25 jugadores · 3 noches · Logística integral GDL→TRC",
-      image:
-        "https://images.unsplash.com/photo-1609921884539-25ebe1c6bd33?auto=format&fit=crop&w=1000&q=72",
-      imageAlt: "Valle de montaña con picos nevados",
+      logo: "/cases/instituto-ciencias.png",
+      logoAlt: "Instituto de Ciencias · Colegio jesuita de Guadalajara",
+      highlights:
+        "Agente de viajes oficial del equipo representativo de rugby del Ciencias: logística integral para sus competencias.",
+      metric: "14 personas",
     },
     {
-      slug: "ciencias-la-marquesa",
-      tag: "RUGBY ESCOLAR",
-      title: "Instituto de Ciencias · La Marquesa",
-      client: "Instituto de Ciencias",
-      date: "diciembre 2026",
-      highlights: "20 jugadores · 4 noches · GDL→CDMX con traslado terrestre",
-      image:
-        "https://images.unsplash.com/photo-1543510518-9d8afe002596?auto=format&fit=crop&w=1000&q=72",
-      imageAlt: "Bosque de pinos entre la niebla",
-    },
-    {
-      slug: "cancun-7s-lobos",
-      tag: "TORNEO INTERNACIONAL",
-      title: "Cancún 7s · Lobos Rugby",
+      slug: "lobos-rugby",
+      tag: "Competencia nacional",
       client: "Lobos Rugby",
-      highlights: "Logística anual del club en su torneo bandera internacional",
-      image:
-        "https://images.unsplash.com/photo-1630252421399-ddde79af47b3?auto=format&fit=crop&w=1000&q=72",
-      imageAlt: "Vista aérea de playa turquesa en Cancún",
+      logo: "/cases/lobos-rugby.png",
+      logoAlt: "Lobos Rugby",
+      highlights:
+        "Organizamos los viajes de competencia nacional del club, torneo tras torneo.",
+      metric: "15–30 personas",
     },
   ],
   socialMedia: {},
