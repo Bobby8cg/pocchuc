@@ -244,10 +244,21 @@ const heroLine2 = heroRest.join('. ');
              tarjetas alternadas (zigzag) en desktop. Adaptación on-brand del
              patrón "how it works" (sin React/motion; CSS puro). -->
         <ol class="process-timeline relative mx-auto mt-14 max-w-5xl">
+          <!-- Pista de despegue: el riel (nodo 1 → nodo 4) y el avión se
+               posicionan por JS; el riel no continúa después del paso 4. -->
           <span
-            class="process-spine pointer-events-none absolute left-[22px] bottom-4 top-4 w-0.5 md:left-1/2 md:-translate-x-1/2"
+            class="process-spine pointer-events-none absolute left-[22px] top-4 w-0.5 md:left-1/2 md:-translate-x-1/2"
             aria-hidden="true"
           ></span>
+          <span
+            id="process-plane"
+            class="pointer-events-none absolute left-[22px] top-4 z-20 -translate-x-1/2 -translate-y-1/2 text-accent-primary md:left-1/2"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-[30px] w-[30px] rotate-180 drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+          </span>
           {
             process.map((p, i) => {
               const onLeft = i % 2 === 0;
@@ -299,28 +310,62 @@ const heroLine2 = heroRest.join('. ');
         </div>
       </Container>
 
-      <!-- Spine punteado animado (marcha descendente). Se detiene con
-           prefers-reduced-motion. -->
+      <!-- Pista de despegue: marcas punteadas estáticas (crema). El avión
+           naranja viaja por ella sincronizado con el scroll (JS abajo). -->
       <style>
         .process-spine {
           background: repeating-linear-gradient(
             to bottom,
-            rgba(255, 98, 22, 0.55) 0 7px,
-            transparent 7px 15px
+            rgba(236, 223, 198, 0.3) 0 8px,
+            transparent 8px 16px
           );
-          animation: process-march 0.9s linear infinite;
         }
-        @keyframes process-march {
-          to {
-            background-position-y: 15px;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .process-spine {
-            animation: none;
-          }
+        #process-plane {
+          opacity: 0;
+          transition: opacity 0.4s ease;
         }
       </style>
+
+      <script is:inline>
+        (() => {
+          const ol = document.querySelector('.process-timeline');
+          if (!ol) return;
+          const rail = ol.querySelector('.process-spine');
+          const plane = document.getElementById('process-plane');
+          const nodes = ol.querySelectorAll('.process-node');
+          if (!rail || !plane || nodes.length < 2) return;
+          const first = nodes[0];
+          const last = nodes[nodes.length - 1];
+          let ticking = false;
+          const update = () => {
+            ticking = false;
+            const olTop = ol.getBoundingClientRect().top;
+            const a = first.getBoundingClientRect();
+            const b = last.getBoundingClientRect();
+            const topY = a.top + a.height / 2;
+            const botY = b.top + b.height / 2;
+            const span = botY - topY;
+            // Riel de nodo 1 a nodo 4: no continúa después del paso 4.
+            rail.style.top = topY - olTop + 'px';
+            rail.style.height = Math.max(0, span) + 'px';
+            // El avión sigue el centro del viewport a lo largo de la pista.
+            let p = span > 0 ? (window.innerHeight * 0.5 - topY) / span : 0;
+            p = Math.max(0, Math.min(1, p));
+            plane.style.top = topY - olTop + p * span + 'px';
+            plane.style.opacity = '1';
+          };
+          const onScroll = () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll);
+          window.addEventListener('load', update);
+          update();
+        })();
+      </script>
     </Section>
 
     <!-- 5.3 Stats bar -->
