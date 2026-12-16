@@ -366,24 +366,85 @@ const heroLine2 = heroRest.join('. ');
       </script>
     </Section>
 
-    <!-- 5.3 Stats bar -->
+    <!-- 5.3 Stats bar · hitos con conteo animado al entrar en viewport -->
     <Section variant="elevated" reveal={false}>
       <Container>
-        <div class="grid gap-12 text-center md:grid-cols-3">
+        <div class="grid gap-12 text-center md:grid-cols-3 md:divide-x md:divide-divider-dark">
           {
-            stats.map((s, i) => (
-              <div data-reveal style={`--reveal-delay:${i * 100}ms`}>
-                <span class="block text-display-lg text-accent-primary">{s.value}</span>
-                <span class="mt-2 block text-body-md text-ink-primary-dark">{s.label}</span>
-                <span class="mt-1 block text-body-sm text-ink-primary-dark/40">{s.sublabel}</span>
-              </div>
-            ))
+            stats.map((s, i) => {
+              const m = s.value.match(/^(\d+)(.*)$/);
+              const to = m ? m[1] : '0';
+              const suffix = m ? m[2] : '';
+              return (
+                <div data-reveal style={`--reveal-delay:${i * 100}ms`}>
+                  <span
+                    class="block text-display-lg text-accent-primary"
+                    data-countup
+                    data-to={to}
+                    data-suffix={suffix}
+                  >
+                    {s.value}
+                  </span>
+                  <span class="mt-2 block text-body-md text-ink-primary-dark">{s.label}</span>
+                  <span class="mt-1 block text-body-sm text-ink-primary-dark/40">{s.sublabel}</span>
+                </div>
+              );
+            })
           }
         </div>
         <p class="mt-12 text-center text-body-sm text-ink-primary-dark/40" data-reveal>
           Actualizado al noviembre 2026.
         </p>
       </Container>
+
+      <script>
+        // Conteo animado de los hitos cuando entran en viewport.
+        // Sin JS o con prefers-reduced-motion: se muestra el valor final.
+        (() => {
+          const els = Array.from(
+            document.querySelectorAll<HTMLElement>('[data-countup]'),
+          );
+          if (!els.length) return;
+          const reduce = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+          ).matches;
+          if (reduce || !('IntersectionObserver' in window)) return;
+
+          const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+          const run = (el: HTMLElement) => {
+            const to = parseInt(el.dataset.to || '0', 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 1400;
+            const start = performance.now();
+            const step = (now: number) => {
+              const p = Math.min(1, (now - start) / duration);
+              el.textContent = Math.round(easeOutCubic(p) * to) + suffix;
+              if (p < 1) requestAnimationFrame(step);
+              else el.textContent = to + suffix;
+            };
+            requestAnimationFrame(step);
+          };
+
+          // Reinicia a 0 antes de animar (la sección está bajo el fold).
+          els.forEach((el) => {
+            el.textContent = '0' + (el.dataset.suffix || '');
+          });
+
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  run(entry.target as HTMLElement);
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.4 },
+          );
+          els.forEach((el) => io.observe(el));
+        })();
+      </script>
     </Section>
 
     <!-- 5.4 About editorial -->

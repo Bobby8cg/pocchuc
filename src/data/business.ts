@@ -104,9 +104,9 @@ export const business: BusinessData = {
     country: "MX",
   },
   stats: [
-    { value: "50+", label: "viajes armados", sublabel: "desde que empezamos" },
-    { value: "2", label: "equipos recurrentes", sublabel: "que confían año con año" },
-    { value: "0", label: "incidencias operativas", sublabel: "en todos los viajes" },
+    { value: "50+", label: "viajes organizados", sublabel: "desde que empezamos" },
+    { value: "10+", label: "clientes frecuentes", sublabel: "que regresan con nosotros" },
+    { value: "0", label: "incidencias logísticas", sublabel: "en todos los viajes" },
   ],
   process: [
     {
