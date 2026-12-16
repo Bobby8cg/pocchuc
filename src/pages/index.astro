@@ -240,24 +240,87 @@ const heroLine2 = heroRest.join('. ');
           </p>
         </div>
 
-        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Timeline del proceso: spine punteado animado + nodos con pin y
+             tarjetas alternadas (zigzag) en desktop. Adaptación on-brand del
+             patrón "how it works" (sin React/motion; CSS puro). -->
+        <ol class="process-timeline relative mx-auto mt-14 max-w-5xl">
+          <span
+            class="process-spine pointer-events-none absolute left-[22px] bottom-4 top-4 w-0.5 md:left-1/2 md:-translate-x-1/2"
+            aria-hidden="true"
+          ></span>
           {
-            process.map((p, i) => (
-              <Card data-reveal style={`--reveal-delay:${i * 80}ms`}>
-                <span class="block text-display-md text-accent-primary">{p.number}</span>
-                <Heading as="h3" size="h3" class="mt-4">
-                  {p.title}
-                </Heading>
-                <p class="mt-3 text-body-md text-ink-primary-dark/70">{p.body}</p>
-              </Card>
-            ))
+            process.map((p, i) => {
+              const onLeft = i % 2 === 0;
+              return (
+                <li
+                  class="relative pb-10 pl-16 last:pb-0 md:grid md:grid-cols-2 md:gap-x-14 md:pb-14 md:pl-0"
+                  data-reveal
+                  style={`--reveal-delay:${i * 90}ms`}
+                >
+                  <span
+                    class="process-node absolute left-0 top-1 z-10 flex h-[46px] w-[46px] items-center justify-center rounded-full border border-accent-primary/40 bg-surface-base-dark text-accent-primary md:left-1/2 md:-translate-x-1/2"
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+
+                  <div
+                    class:list={[
+                      'process-card rounded-lg border border-divider-dark bg-surface-elevated-dark p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent-primary/40 hover:shadow-xl hover:shadow-black/20 md:hover:rotate-0',
+                      onLeft ? 'md:col-start-1 md:-rotate-1' : 'md:col-start-2 md:rotate-1',
+                    ]}
+                  >
+                    <span class="block font-display text-h2 font-bold text-accent-primary">{p.number}</span>
+                    <Heading as="h3" size="h3" class="mt-2">
+                      {p.title}
+                    </Heading>
+                    <p class="mt-3 text-body-md text-ink-primary-dark/70">{p.body}</p>
+                    {p.items && (
+                      <ul class="mt-4 flex flex-wrap gap-2">
+                        {p.items.map((it) => (
+                          <li class="rounded-full border border-accent-primary/30 bg-accent-primary/5 px-3 py-1 text-caption text-ink-primary-dark/85">
+                            {it}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              );
+            })
           }
-        </div>
+        </ol>
 
         <div class="mt-9" data-reveal>
           <Button variant="ghost" href="/como-trabajamos">Ver el proceso completo →</Button>
         </div>
       </Container>
+
+      <!-- Spine punteado animado (marcha descendente). Se detiene con
+           prefers-reduced-motion. -->
+      <style>
+        .process-spine {
+          background: repeating-linear-gradient(
+            to bottom,
+            rgba(255, 98, 22, 0.55) 0 7px,
+            transparent 7px 15px
+          );
+          animation: process-march 0.9s linear infinite;
+        }
+        @keyframes process-march {
+          to {
+            background-position-y: 15px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .process-spine {
+            animation: none;
+          }
+        }
+      </style>
     </Section>
 
     <!-- 5.3 Stats bar -->

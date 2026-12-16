@@ -28,7 +28,7 @@ export interface BusinessData {
     label: string;
     sublabel: string;
   }>;
-  process: Array<{ number: string; title: string; body: string }>;
+  process: Array<{ number: string; title: string; body: string; items?: string[] }>;
   // Proceso operativo de 10 pasos, reutilizado por /grupos-escolares y /equipos-deportivos.
   fullProcess: Array<{ number: string; title: string; body: string }>;
   aboutParagraphs: string[];
@@ -110,12 +110,14 @@ export const business: BusinessData = {
     {
       number: "01",
       title: "Nos cuentas",
-      body: "Una llamada de 30 minutos para entender destino, fechas, número de personas, presupuesto y no-negociables. Sin compromiso.",
+      body: "Nos escribes por WhatsApp y una automatización captura lo esencial de tu viaje, sin llamadas:",
+      items: ["Destino", "Fechas", "# de personas", "Presupuesto", "No-negociables"],
     },
     {
       number: "02",
       title: "Te proponemos",
-      body: "Cotización estándar en 48 horas con 2-3 opciones de hospedaje, presupuesto desglosado y preview del hub digital. ¿Necesitas antes? Cotización express en 24 horas por un fee adicional de $500 MXN.",
+      body: "Cotización estándar en 48 h o express en 24 h (+$500 MXN). Ambas incluyen:",
+      items: ["2–3 opciones de hospedaje", "Presupuesto desglosado", "Preview del hub digital"],
     },
     {
       number: "03",
