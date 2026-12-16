@@ -369,14 +369,45 @@ const heroLine2 = heroRest.join('. ');
     <!-- 5.3 Stats bar · hitos con conteo animado al entrar en viewport -->
     <Section variant="elevated" reveal={false}>
       <Container>
-        <div class="grid gap-12 text-center md:grid-cols-3 md:divide-x md:divide-divider-dark">
+        <!-- Título de la sección + palabras clave destacadas (Fraunces itálica). -->
+        <div class="mx-auto max-w-3xl text-center" data-reveal>
+          <Heading as="h2" size="display-md">Armamos cada viaje con</Heading>
+          <ul class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <li class="inline-flex items-center gap-2 rounded-full border border-accent-primary/25 bg-accent-primary/10 px-4 py-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent-primary" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+              <span class="font-display text-h4 italic text-accent-primary">Precisión</span>
+            </li>
+            <li class="inline-flex items-center gap-2 rounded-full border border-accent-primary/25 bg-accent-primary/10 px-4 py-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent-primary" aria-hidden="true">
+                <circle cx="6" cy="19" r="3" />
+                <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                <circle cx="18" cy="5" r="3" />
+              </svg>
+              <span class="font-display text-h4 italic text-accent-primary">Logística</span>
+            </li>
+            <li class="inline-flex items-center gap-2 rounded-full border border-accent-primary/25 bg-accent-primary/10 px-4 py-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent-primary" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span class="font-display text-h4 italic text-accent-primary">Confianza</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hitos con división visual clara entre cada dato. -->
+        <div class="mt-16 grid divide-y divide-ink-primary-dark/15 text-center md:grid-cols-3 md:divide-x md:divide-y-0">
           {
             stats.map((s, i) => {
               const m = s.value.match(/^(\d+)(.*)$/);
               const to = m ? m[1] : '0';
               const suffix = m ? m[2] : '';
               return (
-                <div data-reveal style={`--reveal-delay:${i * 100}ms`}>
+                <div class="px-6 py-10 md:py-4" data-reveal style={`--reveal-delay:${i * 100}ms`}>
                   <span
                     class="block text-display-lg text-accent-primary"
                     data-countup
@@ -392,9 +423,6 @@ const heroLine2 = heroRest.join('. ');
             })
           }
         </div>
-        <p class="mt-12 text-center text-body-sm text-ink-primary-dark/40" data-reveal>
-          Actualizado al noviembre 2026.
-        </p>
       </Container>
 
       <script>
