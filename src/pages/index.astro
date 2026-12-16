@@ -268,15 +268,12 @@ const heroLine2 = heroRest.join('. ');
                   data-reveal
                   style={`--reveal-delay:${i * 90}ms`}
                 >
+                  <!-- Anclaje invisible del paso: lo usa el JS para posicionar
+                       el riel (nodo 1 → nodo 4) y el avión. Sin marcador visible. -->
                   <span
-                    class="process-node absolute left-0 top-1 z-10 flex h-[46px] w-[46px] items-center justify-center rounded-full border border-accent-primary/40 bg-surface-base-dark text-accent-primary md:left-1/2 md:-translate-x-1/2"
+                    class="process-node pointer-events-none absolute left-0 top-1 h-[46px] w-[46px] md:left-1/2 md:-translate-x-1/2"
                     aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
-                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                  </span>
+                  ></span>
 
                   <div
                     class:list={[
