@@ -45,6 +45,8 @@ export interface BusinessData {
     bullets: string[];
     cta: { label: string; href: string };
     featured: boolean; // true = highlighted card
+    image?: string; // portada de la tarjeta (temática; reemplazar por foto real)
+    imageAlt?: string;
   }>;
   cases: Array<{
     slug: string;
@@ -209,6 +211,9 @@ export const business: BusinessData = {
       ],
       cta: { label: "Ver cómo funciona →", href: "/grupos-escolares" },
       featured: true,
+      image:
+        "https://images.unsplash.com/photo-1758270705657-f28eec1a5694?auto=format&fit=crop&w=1200&q=72",
+      imageAlt: "Grupo de estudiantes juntos",
     },
     {
       slug: "equipos-deportivos",
@@ -222,6 +227,9 @@ export const business: BusinessData = {
       ],
       cta: { label: "Ver cómo funciona →", href: "/equipos-deportivos" },
       featured: false,
+      image:
+        "https://images.unsplash.com/photo-1480099225005-2513c8947aec?auto=format&fit=crop&w=1200&q=72",
+      imageAlt: "Jugadores de rugby en una melé",
     },
     {
       slug: "ejecutivos",
@@ -235,6 +243,9 @@ export const business: BusinessData = {
       ],
       cta: { label: "Conocer más →", href: "/ejecutivos" },
       featured: false,
+      image:
+        "https://images.unsplash.com/photo-1768793096346-6d84e93e4195?auto=format&fit=crop&w=1200&q=72",
+      imageAlt: "Ejecutivo trabajando con laptop en el aeropuerto",
     },
   ],
   cases: [

@@ -1,0 +1,148 @@
+---
+import Heading from './Heading.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  /** pill arriba de la portada, p. ej. el eyebrow del segmento */
+  badge?: string;
+  tags?: string[];
+  /** resalta el segmento flagship (badge en naranja) */
+  featured?: boolean;
+}
+
+const {
+  href,
+  title,
+  description,
+  image,
+  imageAlt = '',
+  badge,
+  tags = [],
+  featured = false,
+} = Astro.props;
+
+// Geometría del notch (mordida cóncava en la esquina inferior derecha).
+const DISC = 64; // disco de la flecha
+const BLOCK = 80; // bloque del notch
+const RADIUS = BLOCK - DISC / 2; // 48 — arco cóncavo, concéntrico con el disco
+const FILLET = 28; // curva donde el corte toca los bordes de la portada
+
+// El notch se pinta del color del fondo que hay DETRÁS de la tarjeta
+// (la sección es surface-base-dark = #1A2238).
+const SURFACE = '#1A2238';
+const filletBg = `radial-gradient(circle at top left, transparent ${FILLET - 0.5}px, ${SURFACE} ${FILLET}px)`;
+---
+
+<a
+  href={href}
+  aria-label={title}
+  class="group flex flex-col rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-4 focus-visible:ring-offset-surface-base-dark"
+>
+  <div class="relative">
+    <!-- Portada -->
+    <div class="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-surface-elevated-dark">
+      {
+        image && (
+          <img
+            src={image}
+            alt={imageAlt}
+            loading="lazy"
+            decoding="async"
+            class="svc-cover absolute inset-0 h-full w-full object-cover"
+          />
+        )
+      }
+      <!-- Lavado inferior sutil para dar profundidad y mezclar con el notch. -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-base-dark/45 via-transparent to-transparent"></div>
+
+      {
+        badge && (
+          <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-4">
+            <span
+              class:list={[
+                'rounded-full px-2.5 py-1 text-overline uppercase tracking-wider backdrop-blur-md',
+                featured
+                  ? 'bg-accent-primary text-surface-base-dark'
+                  : 'border border-white/40 bg-black/30 text-white',
+              ]}
+            >
+              {badge}
+            </span>
+          </div>
+        )
+      }
+    </div>
+
+    <!-- Notch: bloque con esquina cóncava + un fillet en cada extremo donde
+         el corte toca los bordes derecho e inferior de la portada. -->
+    <div
+      aria-hidden="true"
+      class="absolute bottom-0 right-0"
+      style={`width:${BLOCK}px;height:${BLOCK}px;border-top-left-radius:${RADIUS}px;background:${SURFACE}`}
+    >
+    </div>
+    <div aria-hidden="true" class="absolute" style={`bottom:${BLOCK}px;right:0;width:${FILLET}px;height:${FILLET}px;background:${filletBg}`}></div>
+    <div aria-hidden="true" class="absolute" style={`bottom:0;right:${BLOCK}px;width:${FILLET}px;height:${FILLET}px;background:${filletBg}`}></div>
+
+    <!-- Flecha anidada en el notch -->
+    <span
+      aria-hidden="true"
+      class="absolute bottom-0 right-0 flex items-center justify-center rounded-full bg-surface-elevated-dark text-ink-primary-dark transition-[background-color,color,transform] duration-300 group-hover:scale-105 group-hover:bg-accent-primary group-hover:text-surface-base-dark"
+      style={`width:${DISC}px;height:${DISC}px`}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </svg>
+    </span>
+  </div>
+
+  <Heading as="h3" size="h3" class="mt-5">{title}</Heading>
+  {
+    description && (
+      <p class="mt-2 line-clamp-3 text-body-md text-ink-primary-dark/70">{description}</p>
+    )
+  }
+  {
+    tags.length > 0 && (
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {tags.map((t) => (
+          <li class="rounded-full border border-accent-primary/30 bg-accent-primary/5 px-3 py-1 text-caption text-ink-primary-dark/85">
+            {t}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</a>
+
+<style>
+  .svc-cover {
+    transition:
+      filter 0.5s ease,
+      transform 0.5s ease;
+  }
+  /* Con hover (cursor): foto en B/N que toma color al pasar el cursor o con
+     foco de teclado. En táctiles (sin hover) la foto se ve a color por defecto. */
+  @media (hover: hover) {
+    .svc-cover {
+      filter: grayscale(1);
+    }
+    .group:hover .svc-cover,
+    .group:focus-visible .svc-cover {
+      filter: grayscale(0);
+    }
+    .group:hover .svc-cover {
+      transform: scale(1.04);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group:hover .svc-cover {
+      transform: none;
+    }
+  }
+</style>
