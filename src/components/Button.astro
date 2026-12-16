@@ -22,26 +22,28 @@ const {
 } = Astro.props;
 
 // 'group' permite animar el ícono en hover desde el botón padre.
+// Efecto "push" (ref. lobos.rugby): cornisa sólida bajo el botón que se hunde
+// 3px en hover/activo mientras la sombra colapsa. transition-all anima ambos.
 const base =
-  'group inline-flex items-center justify-center gap-2 font-semibold text-button rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base-dark';
+  'group inline-flex items-center justify-center gap-2 font-semibold text-button rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base-dark';
 
 const sizes: Record<string, string> = {
   md: 'px-5 py-3',
   lg: 'px-7 py-4 text-h4',
 };
 
+// La cornisa usa naranja-dark (#C84B31, accent-primary-hover) en primary y un
+// crema translúcido en secondary. motion-reduce desactiva el desplazamiento.
+const push =
+  'hover:translate-y-[3px] active:translate-y-[3px] motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0';
+
 const variants: Record<string, string> = {
-  primary: 'bg-accent-primary text-surface-base-dark hover:bg-accent-primary-hover',
-  secondary:
-    'border-2 border-ink-primary-dark/20 text-ink-primary-dark hover:border-ink-primary-dark/40',
+  primary: `border-[1.5px] border-accent-primary-hover bg-accent-primary text-surface-base-dark shadow-[0_3px_0_0_#C84B31] hover:shadow-[0_0_0_0_#C84B31] active:shadow-[0_0_0_0_#C84B31] ${push}`,
+  secondary: `border-[1.5px] border-ink-primary-dark/25 text-ink-primary-dark shadow-[0_3px_0_0_rgba(236,223,198,0.22)] hover:border-ink-primary-dark/40 hover:shadow-[0_0_0_0_rgba(236,223,198,0.22)] active:shadow-[0_0_0_0_rgba(236,223,198,0.22)] ${push}`,
   ghost: 'text-accent-primary hover:underline',
 };
 
-// Elevación premium cuando el botón lleva el avión (CTAs de conversión).
-const iconLift =
-  icon === 'plane' ? 'hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-primary/25' : '';
-
-const classes = [base, sizes[size], variants[variant], iconLift, className];
+const classes = [base, sizes[size], variants[variant], className];
 ---
 
 {
@@ -49,7 +51,7 @@ const classes = [base, sizes[size], variants[variant], iconLift, className];
     <a href={href} target={target} rel={rel} class:list={classes}>
       <slot />
       {icon === 'plane' && (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5">
           <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
         </svg>
       )}
@@ -58,7 +60,7 @@ const classes = [base, sizes[size], variants[variant], iconLift, className];
     <button type={type} class:list={classes}>
       <slot />
       {icon === 'plane' && (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5">
           <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
         </svg>
       )}
