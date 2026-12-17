@@ -200,7 +200,7 @@ export const business: BusinessData = {
   services: [
     {
       slug: "grupos-escolares",
-      eyebrow: "PRODUCTO FLAGSHIP",
+      eyebrow: "ESCUELAS Y UNIVERSIDADES",
       title: "Grupos escolares y universitarios",
       description: "Para escuelas y universidades que mueven equipos representativos, excursiones académicas o grupos culturales. Hospedaje, traslados, hub digital — y opción de depósito directo de padres de familia para que el coordinador no cargue la colecta.",
       bullets: [
@@ -209,7 +209,7 @@ export const business: BusinessData = {
         "Depósito directo de padres de familia",
       ],
       cta: { label: "Ver cómo funciona →", href: "/grupos-escolares" },
-      featured: true,
+      featured: false,
       image:
         "https://images.unsplash.com/photo-1758270705657-f28eec1a5694?auto=format&fit=crop&w=1200&q=72",
       imageAlt: "Grupo de estudiantes juntos",
