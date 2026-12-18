@@ -84,23 +84,23 @@ const heroLine2 = heroRest.join('. ');
             </span>
           </Heading>
 
-          <!-- Subtexto -->
+          <!-- Subtexto (más grande para lectura cómoda en escritorio) -->
           <p
-            class="mt-6 max-w-2xl text-body-lg text-ink-primary-dark/80"
+            class="mt-7 max-w-2xl text-h4 leading-relaxed text-ink-primary-dark/85 sm:text-h3 sm:leading-relaxed"
             data-reveal
             style="--reveal-delay:220ms"
           >
             {brand.manifesto}
           </p>
 
-          <!-- CTAs -->
+          <!-- CTAs (tamaño lg para mayor presencia) -->
           <div
-            class="mt-9 flex flex-col items-center gap-4 sm:flex-row"
+            class="mt-10 flex flex-col items-center gap-4 sm:flex-row"
             data-reveal
             style="--reveal-delay:340ms"
           >
-            <Button variant="primary" href="/contacto" icon="plane">Cotiza tu viaje</Button>
-            <Button variant="ghost" href="#como-trabajamos">Ver cómo trabajamos ↓</Button>
+            <Button variant="primary" href="/contacto" icon="plane" size="lg">Cotiza tu viaje</Button>
+            <Button variant="ghost" href="#como-trabajamos" size="lg">Ver cómo trabajamos ↓</Button>
           </div>
 
           <!-- Afiliación: "Afiliados a [FORA]" (logo grande vs. el resto) +
@@ -111,18 +111,18 @@ const heroLine2 = heroRest.join('. ');
             data-reveal
             style="--reveal-delay:460ms"
           >
-            <div class="flex items-center justify-center gap-3 text-body-md text-ink-primary-dark/75">
+            <div class="flex items-center justify-center gap-3 text-h4 text-ink-primary-dark/80">
               <span class="whitespace-nowrap">Afiliados a</span>
               <img
                 src="/brand/fora-travel-cream.png"
                 alt="Fora Travel"
-                width="99"
-                height="35"
-                class="h-[35px] w-auto opacity-90"
+                width="141"
+                height="50"
+                class="h-[44px] w-auto opacity-90 sm:h-[52px]"
                 decoding="async"
               />
             </div>
-            <p class="text-caption uppercase text-ink-primary-dark/50">
+            <p class="text-body-sm uppercase tracking-wide text-ink-primary-dark/60">
               Agente de viaje certificado · IATA #{business.credentials.iataNumber}
             </p>
           </div>
@@ -230,13 +230,13 @@ const heroLine2 = heroRest.join('. ');
     <!-- 5.2 Cómo trabajamos -->
     <Section id="como-trabajamos" reveal={false}>
       <Container>
-        <div class="max-w-3xl" data-reveal>
+        <div class="mx-auto max-w-3xl text-center" data-reveal>
           <Eyebrow>El proceso</Eyebrow>
           <Heading as="h2" size="display-md" class="mt-4">
-            Un proceso probado. Cero improvisación.
+            Un proceso probado.<br />Cero improvisación.
           </Heading>
-          <p class="mt-4 text-body-lg text-ink-primary-dark/70">
-            Así es como armamos cada viaje — desde el primer mensaje hasta el regreso
+          <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-primary-dark/70">
+            Así es como armamos cada viaje, desde el primer mensaje hasta el regreso
             del grupo.
           </p>
         </div>
@@ -366,8 +366,22 @@ const heroLine2 = heroRest.join('. ');
       </script>
     </Section>
 
-    <!-- 5.3 Stats bar · hitos con conteo animado al entrar en viewport -->
-    <Section variant="elevated" reveal={false}>
+    <!-- 5.3 Stats bar · hitos con conteo animado al entrar en viewport.
+         Fondo con fotografía de viaje difuminada + tinte navy para romper la
+         monotonía del color sólido manteniendo legibilidad del texto crema. -->
+    <section class="relative overflow-hidden py-16 text-ink-primary-dark md:py-24 lg:py-32">
+      <div class="absolute inset-0 -z-10" aria-hidden="true">
+        <img
+          src="/hero/hero-poster.jpg"
+          alt=""
+          class="h-full w-full scale-105 object-cover opacity-30 blur-[3px]"
+          loading="lazy"
+          decoding="async"
+        />
+        <!-- Tinte navy de marca sobre la foto (legibilidad + integración). -->
+        <div class="absolute inset-0 bg-surface-elevated-dark/85"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_45%,rgba(255,98,22,0.08),transparent_70%)]"></div>
+      </div>
       <Container>
         <!-- Título de la sección + palabras clave destacadas (Fraunces itálica). -->
         <div class="mx-auto max-w-3xl text-center" data-reveal>
@@ -473,24 +487,98 @@ const heroLine2 = heroRest.join('. ');
           els.forEach((el) => io.observe(el));
         })();
       </script>
-    </Section>
+    </section>
 
-    <!-- 5.4 About editorial -->
-    <Section>
+    <!-- 5.4 Comparación Con / Sin Poc Chuc (patrón "problema → solución").
+         Dos bloques apilados: el primero (arena claro) lista los dolores de
+         armar un viaje de grupo por tu cuenta; el segundo (navy de marca) los
+         beneficios de hacerlo con nosotros, con CTA. -->
+    <Section reveal={false}>
       <Container>
-        <div class="grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-5">
-            <Heading as="h2" size="display-md">
-              No todos los viajes son vacaciones.
-            </Heading>
+        <div class="mx-auto max-w-3xl text-center" data-reveal>
+          <Eyebrow>La diferencia</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            Armar el viaje tú solo<br />o dejárnoslo a nosotros.
+          </Heading>
+        </div>
+
+        <div class="mx-auto mt-14 max-w-4xl space-y-5">
+          <!-- Bloque "Sin Poc Chuc": fondo claro, dolores con checkbox oscuro. -->
+          <div
+            class="rounded-3xl bg-surface-base-light p-8 text-ink-primary-light sm:p-10 lg:p-12"
+            data-reveal
+          >
+            <span class="inline-flex items-center gap-2 rounded-full bg-ink-primary-light/10 px-4 py-1.5 text-overline uppercase tracking-wider text-ink-primary-light/70">
+              Sin Poc Chuc
+            </span>
+            <h3 class="mt-5 font-display text-h2 font-bold text-ink-primary-light">
+              Lo armas tú, con todo encima.
+            </h3>
+            <ul class="mt-7 grid gap-4 sm:grid-cols-2">
+              {
+                [
+                  'Pierdes 15 a 25 horas cotizando hoteles, vuelos y traslados.',
+                  'Cada proveedor te da una versión distinta y nadie responde a tiempo.',
+                  'Cargas tú con la colecta y el dinero del grupo.',
+                  'Un cambio de última hora te explota y no hay plan B.',
+                  'Nadie te garantiza que todos lleguen juntos y a tiempo.',
+                  'Terminas operando el viaje en vez de disfrutarlo.',
+                ].map((pain) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ink-primary-light text-surface-base-light" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span class="text-body-md text-ink-primary-light/80">{pain}</span>
+                  </li>
+                ))
+              }
+            </ul>
           </div>
-          <div class="space-y-6 md:col-span-7">
-            {
-              aboutParagraphs.map((paragraph) => (
-                <p class="text-body-lg text-ink-primary-dark/70">{paragraph}</p>
-              ))
-            }
-            <Button variant="ghost" href="/sobre">Conoce más sobre nosotros →</Button>
+
+          <!-- Bloque "Con Poc Chuc": navy de marca, beneficios con palomita + CTA.
+               Titular resaltado con un garabato tipo marcador (naranja). -->
+          <div
+            class="rounded-3xl bg-surface-base-dark p-8 text-ink-primary-dark ring-1 ring-accent-primary/20 sm:p-10 lg:p-12"
+            data-reveal
+            style="--reveal-delay:120ms"
+          >
+            <span class="inline-flex items-center gap-2 rounded-full bg-accent-primary/15 px-4 py-1.5 text-overline uppercase tracking-wider text-accent-primary">
+              Con Poc Chuc
+            </span>
+            <h3 class="relative mt-5 w-fit font-display text-h2 font-bold text-ink-primary-dark">
+              <span class="relative z-10">Lo armamos por ti.</span>
+              <!-- Garabato tipo marcador bajo el titular -->
+              <svg class="absolute -bottom-2 left-0 -z-0 h-[18px] w-full text-accent-primary" viewBox="0 0 300 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 11C70 4 150 4 210 7c30 1.5 60 3 86 1.5" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+              </svg>
+            </h3>
+            <ul class="mt-7 grid gap-4 sm:grid-cols-2">
+              {
+                [
+                  'Nos cuentas el viaje una vez y armamos todo de punta a punta.',
+                  'Cotización clara en 48 horas, con el presupuesto desglosado.',
+                  'Un solo contacto que responde rápido por WhatsApp.',
+                  'Hub digital con itinerario, reservas y contactos en la mano.',
+                  'Opción de depósito directo para que no cargues la colecta.',
+                  'Cero incidencias operativas: el grupo llega como reloj.',
+                ].map((benefit) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent-primary text-surface-base-dark" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span class="text-body-md text-ink-primary-dark/85">{benefit}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <Button variant="primary" href="/contacto" icon="plane">Cotiza tu viaje</Button>
+              <Button variant="ghost" href="/sobre">Conoce más sobre nosotros →</Button>
+            </div>
           </div>
         </div>
       </Container>
@@ -527,8 +615,9 @@ const heroLine2 = heroRest.join('. ');
       </Container>
     </Section>
 
-    <!-- 5.6 Casos destacados -->
-    <Section variant="elevated" reveal={false}>
+    <!-- 5.6 Casos destacados · fondo navy para que las tarjetas (elevated)
+         contrasten y se lean como tarjetas desde el estado base, no solo en hover. -->
+    <Section reveal={false}>
       <Container>
         <div class="max-w-3xl" data-reveal>
           <Eyebrow>Casos</Eyebrow>
@@ -557,11 +646,11 @@ const heroLine2 = heroRest.join('. ');
 
           {/* Social proof: ejecutivos recurrentes (sin logo de cliente). */}
           <article
-            class="flex h-full flex-col rounded-lg border border-accent-primary/40 bg-surface-elevated-dark p-6"
+            class="flex h-full flex-col rounded-lg border border-divider-dark bg-surface-elevated-dark p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20"
             data-reveal
             style={`--reveal-delay:${cases.length * 90}ms`}
           >
-            <div class="flex h-24 items-center justify-center">
+            <div class="flex h-20 items-center justify-center">
               <span class="font-display text-display-lg leading-none text-accent-primary">
                 5+
               </span>
@@ -584,29 +673,85 @@ const heroLine2 = heroRest.join('. ');
       </Container>
     </Section>
 
-    <!-- 5.7 CTA final -->
-    <Section variant="inverse">
-      <Container class="text-center">
-        <div class="mx-auto max-w-3xl">
-          <Heading as="h2" size="display-md">¿Tienes un viaje que armar?</Heading>
-          <p class="mt-6 text-body-lg text-ink-primary-light/70">
-            Cotización estándar en 48 h sin costo. ¿Necesitas antes? Express en 24 h por
-            $500 MXN adicionales al total.
+    <!-- 5.7 CTA final · sección de conversión con pricing visual de las dos
+         opciones de cotización (estándar vs. express) + CTAs. -->
+    <section class="relative overflow-hidden bg-surface-base-dark py-16 text-ink-primary-dark md:py-24 lg:py-32">
+      <!-- Glow cálido de marca para dar foco al bloque de conversión. -->
+      <div class="pointer-events-none absolute inset-0 -z-0 bg-[radial-gradient(60%_55%_at_50%_30%,rgba(255,98,22,0.14),transparent_72%)]" aria-hidden="true"></div>
+      <Container class="relative">
+        <div class="mx-auto max-w-3xl text-center" data-reveal>
+          <Eyebrow>Empieza aquí</Eyebrow>
+          <Heading as="h2" size="display-md" class="mt-4">
+            ¿Listo para armar tu próximo viaje?
+          </Heading>
+          <p class="mx-auto mt-5 max-w-2xl text-body-lg text-ink-primary-dark/75">
+            Cuéntanos a dónde van y nosotros nos encargamos del resto. Elige el ritmo
+            de tu cotización:
           </p>
-          <div class="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-            <Button variant="primary" href="/contacto" icon="plane">Cotiza tu viaje</Button>
-            <Button
-              variant="ghost"
-              href={contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              O escríbenos por WhatsApp →
-            </Button>
+        </div>
+
+        <!-- Pricing: dos opciones lado a lado. -->
+        <div class="mx-auto mt-12 grid max-w-3xl gap-5 sm:grid-cols-2">
+          <!-- Estándar (recomendada) -->
+          <div
+            class="relative flex flex-col rounded-2xl border-2 border-accent-primary bg-surface-elevated-dark p-7 sm:p-8"
+            data-reveal
+          >
+            <span class="absolute -top-3 left-7 inline-flex rounded-full bg-accent-primary px-3 py-1 text-overline uppercase tracking-wider text-surface-base-dark">
+              Recomendada
+            </span>
+            <span class="text-overline uppercase tracking-wider text-ink-primary-dark/55">
+              Cotización estándar
+            </span>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="font-display text-display-md font-bold leading-none text-ink-primary-dark">48 h</span>
+            </div>
+            <p class="mt-2 text-h4 font-semibold text-accent-primary">Sin costo</p>
+            <ul class="mt-5 space-y-2.5 text-body-sm text-ink-primary-dark/80">
+              <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> 2 a 3 opciones de hospedaje</li>
+              <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> Presupuesto desglosado</li>
+              <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> Preview del hub digital del viaje</li>
+            </ul>
+          </div>
+
+          <!-- Express -->
+          <div
+            class="flex flex-col rounded-2xl border border-divider-dark bg-surface-elevated-dark p-7 sm:p-8"
+            data-reveal
+            style="--reveal-delay:110ms"
+          >
+            <span class="text-overline uppercase tracking-wider text-ink-primary-dark/55">
+              Cotización express
+            </span>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="font-display text-display-md font-bold leading-none text-ink-primary-dark">24 h</span>
+            </div>
+            <p class="mt-2 text-h4 font-semibold text-ink-primary-dark">
+              +$500 MXN
+            </p>
+            <ul class="mt-5 space-y-2.5 text-body-sm text-ink-primary-dark/80">
+              <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> Todo lo de la estándar</li>
+              <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> Entrega en la mitad de tiempo</li>
+              <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> Ideal cuando el viaje es sobre la hora</li>
+            </ul>
           </div>
         </div>
+
+        <!-- CTAs -->
+        <div class="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row" data-reveal>
+          <Button variant="primary" href="/contacto" icon="plane" size="lg">Cotiza tu viaje</Button>
+          <Button
+            variant="ghost"
+            href={contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="lg"
+          >
+            O escríbenos por WhatsApp →
+          </Button>
+        </div>
       </Container>
-    </Section>
+    </section>
   </main>
 
   <Footer />

@@ -1,10 +1,11 @@
 /**
  * Genera favicon.svg, favicon.ico, favicon-16x16.png, favicon-32x32.png y
- * apple-touch-icon.png (180x180) a partir del EMBLEMA de marca (sello circular).
+ * apple-touch-icon.png (180x180) a partir del ISOTIPO de marca (la pirámide).
  *
- * Fuente: public/brand/03-emblema-dark-transparente.svg (círculo crema)
- * compuesto sobre un cuadrado navy (#1A2238) para que el favicon tenga fondo
- * sólido y el sello quede centrado y nítido en tamaños pequeños.
+ * Fuente: public/brand/01-isotipo-dark-transparente.svg (pirámide crema/naranja)
+ * compuesta sobre un cuadrado navy (#1A2238). Se usa el isotipo y no el sello
+ * circular porque es la marca más limpia y legible a tamaños de favicon
+ * (16–32px); un lockup con letras no se lee a ese tamaño.
  *
  * Uso:  node scripts/build-favicons.mjs
  */
@@ -17,23 +18,24 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const brand = path.join(root, 'public', 'brand');
 const pub = path.join(root, 'public');
 const NAVY = { r: 26, g: 34, b: 56, alpha: 1 }; // #1A2238
-const SRC = path.join(brand, '03-emblema-dark-transparente.svg');
+const SRC = path.join(brand, '01-isotipo-dark-transparente.svg');
 
-// 1) Rasterizar el emblema y recortar el padding transparente → bbox del círculo.
+// 1) Rasterizar el isotipo y recortar el padding transparente → bbox del símbolo.
 const raw = await sharp(SRC, { density: 512 }).png().toBuffer();
-const circle = await sharp(raw).trim().png().toBuffer();
+const mark = await sharp(raw).trim().png().toBuffer();
 
-// 2) Master cuadrado navy con el sello centrado (con aire).
+// 2) Master cuadrado navy con el símbolo centrado (padding ajustado para que
+//    la pirámide llene bien el ícono sin tocar los bordes).
 const SIZE = 512;
-const inner = SIZE - 72; // padding
-const circleFit = await sharp(circle)
+const inner = SIZE - 120; // padding
+const markFit = await sharp(mark)
   .resize({ width: inner, height: inner, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
   .png()
   .toBuffer();
 const master = await sharp({
   create: { width: SIZE, height: SIZE, channels: 4, background: NAVY },
 })
-  .composite([{ input: circleFit, gravity: 'center' }])
+  .composite([{ input: markFit, gravity: 'center' }])
   .png()
   .toBuffer();
 
@@ -71,4 +73,4 @@ entry.writeUInt32LE(6 + 16, 12); // offset
 await fs.writeFile(path.join(pub, 'favicon.ico'), Buffer.concat([header, entry, ico32]));
 console.log('✓ favicon.ico');
 
-console.log('\nListo: favicons generados desde el emblema.');
+console.log('\nListo: favicons generados desde el isotipo.');

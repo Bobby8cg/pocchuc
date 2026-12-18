@@ -131,7 +131,7 @@ export const business: BusinessData = {
       body: "Hub digital con todo el itinerario, documento de contingencias, y soporte vía WhatsApp durante el viaje.",
     },
   ],
-  // DRAFT (Sesión 2) — proceso de 10 pasos redactado on-brand, pendiente de validar con Roberto.
+  // DRAFT (Sesión 2), proceso de 10 pasos redactado on-brand, pendiente de validar con Roberto.
   fullProcess: [
     {
       number: "01",
@@ -161,7 +161,7 @@ export const business: BusinessData = {
     {
       number: "06",
       title: "Hub digital personalizado",
-      body: "Armamos el link con todo el viaje — itinerario, vuelos, mapas, contactos y QR de boarding — con la identidad del grupo.",
+      body: "Armamos el link con todo el viaje, itinerario, vuelos, mapas, contactos y QR de boarding, con la identidad del grupo.",
     },
     {
       number: "07",
@@ -185,10 +185,10 @@ export const business: BusinessData = {
     },
   ],
   aboutParagraphs: [
-    "Hay viajes que no eliges hacer, pero tienes que hacer sí o sí. Un torneo escolar fuera de la ciudad. Un ejecutivo que presenta en otra plaza. Una boda de prima a la que no puedes faltar. Esos viajes no son escape — son compromiso. Y cada hora que gastas armándolos es una hora que no le dedicas a lo que sí es tu trabajo.",
+    "Hay viajes que no eliges hacer, pero tienes que hacer sí o sí. Un torneo escolar fuera de la ciudad. Un ejecutivo que presenta en otra plaza. Una boda de prima a la que no puedes faltar. Esos viajes no son escape, son compromiso. Y cada hora que gastas armándolos es una hora que no le dedicas a lo que sí es tu trabajo.",
     "Poc Chuc existe para resolverlos. Te entregamos el viaje completo listo para ejecutar: vuelos, hospedaje, traslados, actividades y un hub digital con todo lo que necesitas en la mano. Tú firmas y supervisas. Nosotros operamos.",
   ],
-  // PLACEHOLDER (Sesión 2) — fotografía stock de Unsplash (licencia libre, sin
+  // PLACEHOLDER (Sesión 2), fotografía stock de Unsplash (licencia libre, sin
   // atribución obligatoria) para marcar los slots de imagen. Reemplazar por las
   // fotos finales cambiando solo estas URLs. Todas las imágenes del sitio se
   // controlan desde aquí: hero (abajo), heroImage por página y cases[].image.
@@ -202,7 +202,7 @@ export const business: BusinessData = {
       slug: "grupos-escolares",
       eyebrow: "ESCUELAS Y UNIVERSIDADES",
       title: "Grupos escolares y universitarios",
-      description: "Para escuelas y universidades que mueven equipos representativos, excursiones académicas o grupos culturales. Hospedaje, traslados, hub digital — y opción de depósito directo de padres de familia para que el coordinador no cargue la colecta.",
+      description: "Para escuelas y universidades que mueven equipos representativos, excursiones académicas o grupos culturales. Hospedaje, traslados, hub digital, y opción de depósito directo de padres de familia para que el coordinador no cargue la colecta.",
       bullets: [
         "Equipos y grupos representativos",
         "10-40 personas por viaje",
