@@ -232,12 +232,12 @@ const heroLine2 =
     </section>
 
     <!-- 5.2 Cómo trabajamos -->
-    <Section id="como-trabajamos" reveal={false}>
+    <Section id="como-trabajamos" reveal={false} class="border-t border-divider-dark/60 !pt-28 md:!pt-36 lg:!pt-44">
       <Container>
         <div class="mx-auto max-w-3xl text-center" data-reveal>
           <Eyebrow>El proceso</Eyebrow>
           <Heading as="h2" size="display-md" class="mt-4">
-            Un proceso probado.<br />Cero improvisación.
+            Un proceso muy sencillo.<br />Nada complicado.
           </Heading>
           <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-primary-dark/70">
             Así es como armamos cada viaje, desde el primer mensaje hasta el regreso
@@ -299,6 +299,14 @@ const heroLine2 =
                           </li>
                         ))}
                       </ul>
+                    )}
+                    {p.badge && (
+                      <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-3.5 py-1.5 text-caption font-medium text-ink-primary-dark">
+                        <svg viewBox="0 0 24 24" fill="#25D366" class="h-4 w-4 shrink-0" aria-hidden="true">
+                          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.25.69-1.44 1.32-1.98 1.37-.53.05-1.03.24-3.47-.72-2.93-1.16-4.8-4.14-4.95-4.33-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.25.59.84 2.04.91 2.19.07.14.12.31.02.5-.09.2-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.17.28.73 1.21 1.57 1.96 1.08.96 1.99 1.26 2.27 1.4.28.14.44.12.6-.07.17-.19.69-.81.88-1.09.18-.28.37-.23.62-.14.25.09 1.61.76 1.89.9.28.14.46.21.53.33.07.11.07.64-.18 1.33Z" />
+                        </svg>
+                        {p.badge}
+                      </div>
                     )}
                   </div>
                 </li>
@@ -524,9 +532,7 @@ const heroLine2 =
                   'Pierdes 15 a 25 horas cotizando hoteles, vuelos y traslados.',
                   'Cada proveedor te da una versión distinta y nadie responde a tiempo.',
                   'Cargas tú con la colecta y el dinero del grupo.',
-                  'Un cambio de última hora te explota y no hay plan B.',
                   'Nadie te garantiza que todos lleguen juntos y a tiempo.',
-                  'Terminas operando el viaje en vez de disfrutarlo.',
                 ].map((pain) => (
                   <li class="flex items-start gap-3">
                     <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ink-primary-light text-surface-base-light" aria-hidden="true">
@@ -563,9 +569,7 @@ const heroLine2 =
                 [
                   'Nos cuentas el viaje una vez y armamos todo de punta a punta.',
                   'Cotización clara en 48 horas, con el presupuesto desglosado.',
-                  'Un solo contacto que responde rápido por WhatsApp.',
-                  'Hub digital con itinerario, reservas y contactos en la mano.',
-                  'Opción de depósito directo para que no cargues la colecta.',
+                  'Poc Chuc Travel Portal (PTP) con itinerario, reservas y contactos en la mano.',
                   'Cero incidencias operativas: el grupo llega como reloj.',
                 ].map((benefit) => (
                   <li class="flex items-start gap-3">
@@ -714,7 +718,7 @@ const heroLine2 =
             <ul class="mt-5 space-y-2.5 text-body-sm text-ink-primary-dark/80">
               <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> 2 a 3 opciones de hospedaje</li>
               <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> Presupuesto desglosado</li>
-              <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> Preview del hub digital del viaje</li>
+              <li class="flex items-start gap-2"><span class="text-accent-primary">✓</span> Preview de tu PTP del viaje</li>
             </ul>
           </div>
 

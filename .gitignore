@@ -28,3 +28,4 @@ pnpm-debug.log*
 
 # Doc de trabajo de revisión de copy (no se publica)
 REVISION-COPY-DRAFT.md
+preview/
