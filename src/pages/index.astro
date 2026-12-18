@@ -15,10 +15,13 @@ const { brand, pages, contact, stats, cases, process, aboutParagraphs, services 
   business;
 
 // Título del hero en dos partes: la primera queda fija y la segunda recibe el
-// efecto "ghost type" (se teclea sobre un texto fantasma).
-const [heroLine1Raw, ...heroRest] = brand.tagline.split('. ');
-const heroLine1 = `${heroLine1Raw}.`;
-const heroLine2 = heroRest.join('. ');
+// efecto "ghost type" (se teclea sobre un texto fantasma). Se corta en la coma
+// para dos renglones balanceados.
+const heroCommaIdx = brand.tagline.indexOf(', ');
+const heroLine1 =
+  heroCommaIdx === -1 ? brand.tagline : `${brand.tagline.slice(0, heroCommaIdx + 1)}`;
+const heroLine2 =
+  heroCommaIdx === -1 ? '' : brand.tagline.slice(heroCommaIdx + 2);
 ---
 
 <BaseLayout
@@ -57,23 +60,24 @@ const heroLine2 = heroRest.join('. ');
       </div>
 
       <Container class="relative">
-        <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+        <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
           <!-- Emblema circular (sello secundario de marca) sobre el headline -->
           <img
             src="/brand/03-emblema-dark-transparente.svg"
             alt="Poc Chuc"
             width="149"
             height="112"
-            class="mb-6 h-[104px] w-auto sm:h-[120px]"
+            class="mb-7 h-[96px] w-auto sm:h-[112px]"
             decoding="async"
             data-reveal
           />
 
-          <!-- Headline -->
+          <!-- Headline: muy grande y de peso, interlínea apretada (ratio tipo
+               referencia manteniendo el centrado de marca). -->
           <Heading
             as="h1"
-            size="display-md"
-            class="font-bold leading-[1.05] sm:text-display-lg lg:text-display-xl"
+            size="display-lg"
+            class="font-bold leading-[0.98] tracking-[-0.01em] sm:text-display-xl lg:text-[84px] lg:leading-[0.95] xl:text-[96px]"
             data-reveal
             style="--reveal-delay:100ms"
           >
@@ -84,18 +88,18 @@ const heroLine2 = heroRest.join('. ');
             </span>
           </Heading>
 
-          <!-- Subtexto (más grande para lectura cómoda en escritorio) -->
+          <!-- Subtexto: mediano, claramente más chico que el título. -->
           <p
-            class="mt-7 max-w-2xl text-h4 leading-relaxed text-ink-primary-dark/85 sm:text-h3 sm:leading-relaxed"
+            class="mt-8 max-w-2xl text-body-lg leading-relaxed text-ink-primary-dark/80 sm:text-h3 sm:leading-relaxed"
             data-reveal
             style="--reveal-delay:220ms"
           >
             {brand.manifesto}
           </p>
 
-          <!-- CTAs (tamaño lg para mayor presencia) -->
+          <!-- CTAs (tamaño lg + aire generoso alrededor, como la referencia). -->
           <div
-            class="mt-10 flex flex-col items-center gap-4 sm:flex-row"
+            class="mt-12 flex flex-col items-center gap-4 sm:flex-row"
             data-reveal
             style="--reveal-delay:340ms"
           >
