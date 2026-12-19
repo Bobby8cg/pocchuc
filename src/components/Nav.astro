@@ -23,32 +23,30 @@ const links = [...serviceLinks, ...fixedLinks];
 ---
 
 <header class="sticky top-0 z-50 border-b border-divider-dark bg-surface-base-dark/90 backdrop-blur">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 md:px-8 lg:px-12" aria-label="Principal">
-    <!-- Logo del header: logotype "Poc Chuc" (solo nombre, sin descriptor;
-         variante "dark-transparente" = crema sin fondo, para el nav navy).
-         Tamaño grande (44/52px) para presencia de marca.
-         TODO Fase 2: cuando esté el imagotipo (icono + wordmark en línea),
-         evaluar reemplazar aquí el logotype por el imagotipo. -->
-    <a href="/" class="block shrink-0">
+  <nav class="mx-auto grid max-w-[1600px] grid-cols-[auto_1fr_auto] items-center gap-4 px-6 py-4 md:px-10 lg:px-16" aria-label="Principal">
+    <!-- Logo del header (columna izquierda): logotype "Poc Chuc"
+         (variante "dark-transparente" = crema sin fondo, para el nav navy).
+         Grande (52/60/68px) para presencia de marca pegado a la izquierda. -->
+    <a href="/" class="block shrink-0 justify-self-start">
       <img
         src="/brand/02-logotype-dark-transparente.svg"
         alt="Poc Chuc"
-        width="92"
-        height="52"
-        class="h-[44px] w-auto sm:h-[52px]"
+        width="120"
+        height="68"
+        class="h-[52px] w-auto sm:h-[60px] lg:h-[68px]"
         decoding="async"
       />
     </a>
 
-    <!-- Links desktop: whitespace-nowrap para que ninguna etiqueta se parta
-         en dos líneas; gap-6 (24px) para separación cómoda sin apretar. -->
-    <ul class="hidden items-center gap-6 md:flex lg:gap-8">
+    <!-- Links desktop (columna central): menú centrado.
+         whitespace-nowrap para que ninguna etiqueta se parta en dos líneas. -->
+    <ul class="col-start-2 hidden items-center justify-center gap-7 md:flex lg:gap-9">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
-              class="whitespace-nowrap text-body-sm text-ink-primary-dark/80 transition-colors hover:text-accent-primary"
+              class="whitespace-nowrap text-body-md text-ink-primary-dark/80 transition-colors hover:text-accent-primary"
             >
               {link.label}
             </a>
@@ -57,20 +55,20 @@ const links = [...serviceLinks, ...fixedLinks];
       }
     </ul>
 
-    <!-- CTA desktop. OJO: en esta config 'py-2.5' = 40px (override), por eso
-         usamos px-5 py-3 (12px). Hover premium: leve elevación + sombra cálida
-         y el avión "despega" (translate). -->
+    <!-- CTA desktop (columna derecha, más grande). Hover premium: leve
+         elevación + sombra cálida y el avión "despega" (translate). -->
     <a
       href="/contacto"
-      class="group hidden shrink-0 items-center gap-2 rounded-full border-[1.5px] border-accent-primary-hover bg-accent-primary px-5 py-3 text-button text-surface-base-dark shadow-[0_3px_0_0_#C84B31] transition-all duration-200 hover:translate-y-[3px] hover:shadow-[0_0_0_0_#C84B31] active:translate-y-[3px] active:shadow-[0_0_0_0_#C84B31] motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 md:inline-flex"
+      class="group col-start-3 hidden shrink-0 items-center gap-2 justify-self-end rounded-full border-[1.5px] border-accent-primary-hover bg-accent-primary px-7 py-3.5 text-base font-semibold text-surface-base-dark shadow-[0_3px_0_0_#C84B31] transition-all duration-200 hover:translate-y-[3px] hover:shadow-[0_0_0_0_#C84B31] active:translate-y-[3px] active:shadow-[0_0_0_0_#C84B31] motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 md:inline-flex"
     >
       Cotiza tu viaje
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-0.5">
         <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
       </svg>
     </a>
 
-    <!-- Burger (mobile) -->
+    <!-- Burger (mobile): columna derecha en móvil -->
+    <span class="col-start-3 justify-self-end md:hidden">
     <button
       id="nav-toggle"
       type="button"
@@ -85,6 +83,7 @@ const links = [...serviceLinks, ...fixedLinks];
         <line x1="4" y1="17" x2="20" y2="17"></line>
       </svg>
     </button>
+    </span>
   </nav>
 </header>
 

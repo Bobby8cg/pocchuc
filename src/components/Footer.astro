@@ -18,20 +18,21 @@ const headingClass = 'text-overline uppercase tracking-wider text-ink-primary-da
 <footer class="border-t border-divider-dark bg-surface-base-dark text-ink-primary-dark">
   <div class="mx-auto max-w-[1200px] px-6 py-16 lg:py-20">
     <div class="grid gap-10 lg:grid-cols-12">
-      <!-- Columna 1: Marca + afiliación -->
+      <!-- Columna 1: Marca + afiliación + social -->
       <div class="lg:col-span-4">
-        <!-- Wordmark "dark-transparente" (tinta crema + naranja) para fondo navy. -->
+        <!-- Wordmark "dark-transparente" (tinta crema + naranja) para fondo navy.
+             Más grande para presencia de marca en el pie. -->
         <a href="/" class="inline-block">
           <img
             src="/brand/02-wordmark-dark-transparente.svg"
-            alt="Poc Chuc — Agencia de viajes"
-            width="99"
-            height="56"
-            class="h-14 w-auto"
+            alt="Poc Chuc, Agencia de viajes"
+            width="141"
+            height="80"
+            class="h-20 w-auto"
             decoding="async"
           />
         </a>
-        <p class="mt-5 max-w-xs text-body-sm leading-relaxed text-ink-primary-dark/60">
+        <p class="mt-5 max-w-md text-body-sm leading-relaxed text-ink-primary-dark/60">
           {brand.description}
         </p>
 
@@ -40,13 +41,29 @@ const headingClass = 'text-overline uppercase tracking-wider text-ink-primary-da
           <img
             src="/brand/fora-travel-cream.png"
             alt="Fora Travel"
-            class="h-5 w-auto opacity-80"
+            class="h-6 w-auto opacity-80"
             loading="lazy"
             decoding="async"
           />
           <span class="text-caption text-ink-primary-dark/50">
             Afiliados a {credentials.hostAgency} · IATA #{credentials.iataNumber}
           </span>
+        </div>
+
+        <!-- Social · Instagram (ícono blanco sin fondo). La cuenta aún no existe:
+             el link es provisional y se actualiza cuando esté abierta. -->
+        <div class="mt-6 flex items-center gap-4">
+          <a
+            href="#"
+            aria-label="Instagram de Poc Chuc (próximamente)"
+            class="text-ink-primary-dark transition-opacity hover:opacity-70"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
         </div>
       </div>
 

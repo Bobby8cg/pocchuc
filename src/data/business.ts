@@ -28,7 +28,7 @@ export interface BusinessData {
     label: string;
     sublabel: string;
   }>;
-  process: Array<{ number: string; title: string; body: string; items?: string[] }>;
+  process: Array<{ number: string; title: string; body: string; items?: string[]; badge?: string }>;
   // Proceso operativo de 10 pasos, reutilizado por /grupos-escolares y /equipos-deportivos.
   fullProcess: Array<{ number: string; title: string; body: string }>;
   aboutParagraphs: string[];
@@ -82,8 +82,8 @@ export const business: BusinessData = {
   brand: {
     name: "Poc Chuc",
     shortName: "Poc Chuc",
-    tagline: "Viajar bien no es suerte. Depende de quién lo arme.",
-    manifesto: "Los viajes que no eliges pero tienes que hacer, armados para que salgan como reloj suizo.",
+    tagline: "Viaja más tranquilo, sin imprevistos.",
+    manifesto: "Organicemos tu viaje como debe ser; disfrutando, sin estrés y beneficios sorpresa.",
     description: "Agencia de viajes boutique mexicana especialista en viajes de deber: competencias deportivas, viajes de trabajo recurrentes, obligaciones familiares y profesionales.",
     url: "https://pocchuc.mx",
   },
@@ -111,27 +111,29 @@ export const business: BusinessData = {
     {
       number: "01",
       title: "Nos cuentas",
-      body: "Nos escribes por WhatsApp y una automatización captura lo esencial de tu viaje, sin llamadas:",
+      body: "Nos compartes lo esencial de tu viaje por WhatsApp, sin llamadas:",
       items: ["Destino", "Fechas", "# de personas", "Presupuesto", "No-negociables"],
     },
     {
       number: "02",
       title: "Te proponemos",
       body: "Cotización estándar en 48 h o express en 24 h (+$500 MXN). Ambas incluyen:",
-      items: ["2–3 opciones de hospedaje", "Presupuesto desglosado", "Preview del hub digital"],
+      items: ["2–3 opciones de hospedaje", "Presupuesto desglosado", "Preview de tu PTP"],
     },
     {
       number: "03",
-      title: "Confirmamos",
-      body: "Firma de propuesta, el anticipo acordado para ese viaje, y procedemos a reservas en firme con comprobantes.",
+      title: "Validamos",
+      body: "Apruebas la propuesta, firmas y entregas el anticipo acordado para tu viaje. Procedemos a reservar en firme, con comprobantes oficiales.",
     },
     {
       number: "04",
-      title: "Te acompañamos",
-      body: "Hub digital con todo el itinerario, documento de contingencias, y soporte vía WhatsApp durante el viaje.",
+      title: "Recibe tu PTP",
+      body: "Te entregamos tu Poc Chuc Travel Portal (PTP) con todo en la mano:",
+      items: ["Itinerario completo", "Códigos de reservación", "Documentos del viaje", "Documento de contingencias"],
+      badge: "Acompañamiento por WhatsApp durante tu viaje",
     },
   ],
-  // DRAFT (Sesión 2) — proceso de 10 pasos redactado on-brand, pendiente de validar con Roberto.
+  // DRAFT (Sesión 2), proceso de 10 pasos redactado on-brand, pendiente de validar con Roberto.
   fullProcess: [
     {
       number: "01",
@@ -141,7 +143,7 @@ export const business: BusinessData = {
     {
       number: "02",
       title: "Propuesta formal",
-      body: "En 48 horas te entregamos 2-3 opciones de hospedaje, presupuesto desglosado y un preview del hub digital. Express en 24 h por $500 MXN adicionales.",
+      body: "En 48 horas te entregamos 2-3 opciones de hospedaje, presupuesto desglosado y un preview de tu Poc Chuc Travel Portal (PTP). Express en 24 h por $500 MXN adicionales.",
     },
     {
       number: "03",
@@ -160,8 +162,8 @@ export const business: BusinessData = {
     },
     {
       number: "06",
-      title: "Hub digital personalizado",
-      body: "Armamos el link con todo el viaje — itinerario, vuelos, mapas, contactos y QR de boarding — con la identidad del grupo.",
+      title: "Poc Chuc Travel Portal (PTP)",
+      body: "Armamos el link con todo el viaje, itinerario, vuelos, mapas, contactos y QR de boarding, con la identidad del grupo.",
     },
     {
       number: "07",
@@ -185,10 +187,10 @@ export const business: BusinessData = {
     },
   ],
   aboutParagraphs: [
-    "Hay viajes que no eliges hacer, pero tienes que hacer sí o sí. Un torneo escolar fuera de la ciudad. Un ejecutivo que presenta en otra plaza. Una boda de prima a la que no puedes faltar. Esos viajes no son escape — son compromiso. Y cada hora que gastas armándolos es una hora que no le dedicas a lo que sí es tu trabajo.",
-    "Poc Chuc existe para resolverlos. Te entregamos el viaje completo listo para ejecutar: vuelos, hospedaje, traslados, actividades y un hub digital con todo lo que necesitas en la mano. Tú firmas y supervisas. Nosotros operamos.",
+    "Hay viajes que no eliges hacer, pero tienes que hacer sí o sí. Un torneo escolar fuera de la ciudad. Un ejecutivo que presenta en otra plaza. Una boda de prima a la que no puedes faltar. Esos viajes no son escape, son compromiso. Y cada hora que gastas armándolos es una hora que no le dedicas a lo que sí es tu trabajo.",
+    "Poc Chuc existe para resolverlos. Te entregamos el viaje completo listo para ejecutar: vuelos, hospedaje, traslados, actividades y tu Poc Chuc Travel Portal (PTP) con todo lo que necesitas en la mano. Tú firmas y supervisas. Nosotros operamos.",
   ],
-  // PLACEHOLDER (Sesión 2) — fotografía stock de Unsplash (licencia libre, sin
+  // PLACEHOLDER (Sesión 2), fotografía stock de Unsplash (licencia libre, sin
   // atribución obligatoria) para marcar los slots de imagen. Reemplazar por las
   // fotos finales cambiando solo estas URLs. Todas las imágenes del sitio se
   // controlan desde aquí: hero (abajo), heroImage por página y cases[].image.
@@ -202,7 +204,7 @@ export const business: BusinessData = {
       slug: "grupos-escolares",
       eyebrow: "ESCUELAS Y UNIVERSIDADES",
       title: "Grupos escolares y universitarios",
-      description: "Para escuelas y universidades que mueven equipos representativos, excursiones académicas o grupos culturales. Hospedaje, traslados, hub digital — y opción de depósito directo de padres de familia para que el coordinador no cargue la colecta.",
+      description: "Para escuelas y universidades que mueven equipos representativos, excursiones académicas o grupos culturales. Hospedaje, traslados, Poc Chuc Travel Portal (PTP), y opción de depósito directo de padres de familia para que el coordinador no cargue la colecta.",
       bullets: [
         "Equipos y grupos representativos",
         "10-40 personas por viaje",
@@ -295,7 +297,7 @@ export const business: BusinessData = {
     },
     "equipos-deportivos": {
       title: "Viajes para equipos deportivos privados y clubes",
-      description: "Armamos la logística completa de tu club deportivo: vuelos, hospedaje, traslados, hub digital. Para torneos nacionales e internacionales.",
+      description: "Armamos la logística completa de tu club deportivo: vuelos, hospedaje, traslados, Poc Chuc Travel Portal (PTP). Para torneos nacionales e internacionales.",
       heroImage:
         "https://images.unsplash.com/photo-1760163506380-2be2a2f8bf0a?auto=format&fit=crop&w=1920&q=72",
       heroImageAlt: "Estadio lleno de noche durante un partido",
