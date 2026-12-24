@@ -22,31 +22,56 @@ const fixedLinks = [
 const links = [...serviceLinks, ...fixedLinks];
 ---
 
-<header class="sticky top-0 z-50 border-b border-divider-dark bg-surface-base-dark/90 backdrop-blur">
-  <nav class="mx-auto grid max-w-[1600px] grid-cols-[auto_1fr_auto] items-center gap-4 px-6 py-4 md:px-10 lg:px-16" aria-label="Principal">
-    <!-- Logo del header (columna izquierda): logotype "Poc Chuc"
-         (variante "dark-transparente" = crema sin fondo, para el nav navy).
-         Grande (52/60/68px) para presencia de marca pegado a la izquierda. -->
-    <a href="/" class="block shrink-0 justify-self-start">
+<!-- Header estilo ManyChat: logo a la izquierda, nav centrado y acciones a la
+     derecha, en rejilla de 3 columnas (col central auto, laterales 1fr) para
+     que el nav quede ópticamente centrado sin importar el ancho del logo/CTA.
+     Padding horizontal y vertical generoso; al hacer scroll el header se
+     "condensa" y el logotipo colapsa a solo el isotipo (ver <style> + script). -->
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-divider-dark bg-surface-base-dark/90 backdrop-blur transition-[padding,box-shadow] duration-300"
+>
+  <nav
+    class="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 py-6 md:px-10 xl:gap-10 xl:px-16"
+    aria-label="Principal"
+  >
+    <!-- Logo con animación tipo ManyChat: lockup isotipo + logotipo "Poc Chuc".
+         En reposo se ven ambos; al hacer scroll las letras se desvanecen y se
+         colapsan (max-width -> 0) dejando solo el isotipo (la pirámide). -->
+    <a
+      href="/"
+      id="brand-lockup"
+      class="flex items-center justify-self-start"
+      aria-label="Poc Chuc — inicio"
+    >
+      <img
+        src="/brand/01-isotipo-dark-transparente.svg"
+        alt=""
+        aria-hidden="true"
+        width="64"
+        height="48"
+        class="brand-mark h-10 w-auto shrink-0 sm:h-11"
+        decoding="async"
+      />
       <img
         src="/brand/02-logotype-dark-transparente.svg"
         alt="Poc Chuc"
-        width="120"
-        height="68"
-        class="h-[52px] w-auto sm:h-[60px] lg:h-[68px]"
+        width="78"
+        height="44"
+        class="brand-type h-8 w-auto sm:h-9"
         decoding="async"
       />
     </a>
 
-    <!-- Links desktop (columna central): menú centrado.
+    <!-- Links centrados. Mayúsculas + tracking amplio (estética ManyChat);
          whitespace-nowrap para que ninguna etiqueta se parta en dos líneas. -->
-    <ul class="col-start-2 hidden items-center justify-center gap-7 md:flex lg:gap-9">
+    <ul class="hidden items-center justify-center gap-5 xl:flex xl:gap-6">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
-              class="whitespace-nowrap text-body-md text-ink-primary-dark/80 transition-colors hover:text-accent-primary"
+              class="whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.04em] text-ink-primary-dark/80 transition-colors hover:text-accent-primary"
             >
               {link.label}
             </a>
@@ -55,24 +80,24 @@ const links = [...serviceLinks, ...fixedLinks];
       }
     </ul>
 
-    <!-- CTA desktop (columna derecha, más grande). Hover premium: leve
-         elevación + sombra cálida y el avión "despega" (translate). -->
+    <!-- CTA desktop. OJO: en esta config 'py-2.5' = 40px (override), por eso
+         usamos px-5 py-3 (12px). Hover premium: leve elevación + sombra cálida
+         y el avión "despega" (translate). -->
     <a
       href="/contacto"
-      class="group col-start-3 hidden shrink-0 items-center gap-2 justify-self-end rounded-full border-[1.5px] border-accent-primary-hover bg-accent-primary px-7 py-3.5 text-base font-semibold text-surface-base-dark shadow-[0_3px_0_0_#C84B31] transition-all duration-200 hover:translate-y-[3px] hover:shadow-[0_0_0_0_#C84B31] active:translate-y-[3px] active:shadow-[0_0_0_0_#C84B31] motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 md:inline-flex"
+      class="group hidden shrink-0 items-center gap-2 justify-self-end whitespace-nowrap rounded-full border-[1.5px] border-accent-primary-hover bg-accent-primary px-5 py-3 text-button text-surface-base-dark shadow-[0_3px_0_0_#C84B31] transition-all duration-200 hover:translate-y-[3px] hover:shadow-[0_0_0_0_#C84B31] active:translate-y-[3px] active:shadow-[0_0_0_0_#C84B31] motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0 xl:inline-flex"
     >
       Cotiza tu viaje
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-0.5">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5">
         <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
       </svg>
     </a>
 
-    <!-- Burger (mobile): columna derecha en móvil -->
-    <span class="col-start-3 justify-self-end md:hidden">
+    <!-- Burger (mobile) -->
     <button
       id="nav-toggle"
       type="button"
-      class="inline-flex items-center justify-center rounded-md p-2 text-ink-primary-dark md:hidden"
+      class="inline-flex items-center justify-center justify-self-end rounded-md p-2 text-ink-primary-dark xl:hidden"
       aria-label="Abrir menú"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -83,9 +108,53 @@ const links = [...serviceLinks, ...fixedLinks];
         <line x1="4" y1="17" x2="20" y2="17"></line>
       </svg>
     </button>
-    </span>
   </nav>
 </header>
+
+<style>
+  /* --- Animación del logo al hacer scroll (estilo ManyChat) ---
+     El isotipo (pirámide) queda fijo; el logotipo "Poc Chuc" se separa del
+     isotipo con un margen, y al activar .is-scrolled colapsa su ancho a 0 y se
+     desvanece, dejando solo el isotipo. */
+  .brand-type {
+    margin-left: 0.875rem; /* separación isotipo <-> texto en reposo */
+    max-width: 280px;
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    transform-origin: left center;
+    transition:
+      max-width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.5s ease,
+      transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+      margin-left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: max-width, opacity, transform;
+  }
+
+  #site-header.is-scrolled .brand-type {
+    margin-left: 0;
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-10px) scale(0.92);
+  }
+
+  /* Header condensado al hacer scroll: menos padding vertical + sombra sutil. */
+  #site-header.is-scrolled > nav {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    transition: padding 0.4s ease;
+  }
+  #site-header.is-scrolled {
+    box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-type,
+    #site-header,
+    #site-header > nav {
+      transition: none;
+    }
+  }
+</style>
 
 <!-- Menú mobile: overlay full-screen.
      Va FUERA del <header> a propósito: el header tiene backdrop-blur
@@ -93,7 +162,7 @@ const links = [...serviceLinks, ...fixedLinks];
      descendientes position:fixed y recortaría el overlay. -->
 <div
   id="mobile-menu"
-  class="fixed inset-0 z-[60] hidden flex-col bg-surface-base-dark md:hidden"
+  class="fixed inset-0 z-[60] hidden flex-col bg-surface-base-dark xl:hidden"
     role="dialog"
     aria-modal="true"
     aria-label="Menú de navegación"
@@ -145,6 +214,34 @@ const links = [...serviceLinks, ...fixedLinks];
 </div>
 
 <script>
+  // --- Logo que colapsa al hacer scroll (estilo ManyChat) ---
+  // Añade/quita .is-scrolled en el header según la posición vertical. Umbral
+  // con histéresis (activa a 32px, desactiva a 8px) para evitar parpadeo justo
+  // en el borde. rAF para no sobrecargar el evento de scroll.
+  const header = document.getElementById('site-header');
+  if (header) {
+    let ticking = false;
+    // Umbral alto a propósito: el colapso se dispara tras bajar un poco, para
+    // que sea un detalle "premium" que se note, no algo que pase desapercibido.
+    const ENTER = 140;
+    const EXIT = 80;
+    const sync = () => {
+      const y = window.scrollY || window.pageYOffset;
+      const scrolled = header.classList.contains('is-scrolled');
+      if (!scrolled && y > ENTER) header.classList.add('is-scrolled');
+      else if (scrolled && y < EXIT) header.classList.remove('is-scrolled');
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(sync);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    sync(); // estado inicial (por si la página carga ya desplazada)
+  }
+
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('mobile-menu');
   const closeBtn = document.getElementById('nav-close');
