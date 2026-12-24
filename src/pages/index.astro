@@ -502,95 +502,198 @@ const heroLine2 =
     </section>
 
     <!-- 5.4 Comparación Con / Sin Poc Chuc (patrón "problema → solución").
-         Dos bloques apilados: el primero (arena claro) lista los dolores de
-         armar un viaje de grupo por tu cuenta; el segundo (navy de marca) los
-         beneficios de hacerlo con nosotros, con CTA. -->
-    <Section reveal={false}>
+         En escritorio es una escena con scroll fijado (pin): las dos tarjetas
+         aparecen lado a lado y, al avanzar el scroll, la de "Sin Poc Chuc" se
+         desvanece y la de "Con Poc Chuc" se centra y queda sola. En móvil y con
+         movimiento reducido, ambas tarjetas quedan apiladas y visibles sin
+         animación. Cada tarjeta es vertical, con un beneficio por renglón
+         separado por una línea divisoria (no un párrafo). -->
+    <section class="relative bg-surface-base-dark text-ink-primary-dark">
+      <!-- Encabezado de la sección (fuera del pin). -->
       <Container>
-        <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <div class="mx-auto max-w-3xl pt-16 text-center md:pt-24 lg:pt-28" data-reveal>
           <Eyebrow>La diferencia</Eyebrow>
           <Heading as="h2" size="display-md" class="mt-4">
             Armar el viaje tú solo<br />o dejárnoslo a nosotros.
           </Heading>
         </div>
+      </Container>
 
-        <div class="mx-auto mt-14 max-w-4xl space-y-5">
-          <!-- Bloque "Sin Poc Chuc": fondo claro, dolores con checkbox oscuro. -->
+      <div data-compare>
+        <!-- Pista de scroll: en escritorio da recorrido para el pin. En móvil
+             la pista no tiene altura extra y las tarjetas fluyen apiladas. -->
+        <div data-compare-track class="pb-16 md:pb-24 lg:h-[220vh] lg:pb-0">
           <div
-            class="rounded-3xl bg-surface-base-light p-8 text-ink-primary-light sm:p-10 lg:p-12"
-            data-reveal
+            class="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-hidden lg:pb-8 lg:pt-24"
           >
-            <span class="inline-flex items-center gap-2 rounded-full bg-ink-primary-light/10 px-4 py-1.5 text-overline uppercase tracking-wider text-ink-primary-light/70">
-              Sin Poc Chuc
-            </span>
-            <h3 class="mt-5 font-display text-h2 font-bold text-ink-primary-light">
-              Lo armas tú, con todo encima.
-            </h3>
-            <ul class="mt-7 grid gap-4 sm:grid-cols-2">
-              {
-                [
-                  'Pierdes 15 a 25 horas cotizando hoteles, vuelos y traslados.',
-                  'Cada proveedor te da una versión distinta y nadie responde a tiempo.',
-                  'Cargas tú con la colecta y el dinero del grupo.',
-                  'Nadie te garantiza que todos lleguen juntos y a tiempo.',
-                ].map((pain) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ink-primary-light text-surface-base-light" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </span>
-                    <span class="text-body-md text-ink-primary-light/80">{pain}</span>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
+            <Container>
+              <!-- Zona de tarjetas: columna en móvil, fila centrada en escritorio. -->
+              <div
+                data-compare-cards
+                class="relative mx-auto mt-10 flex max-w-md flex-col items-stretch gap-6 lg:mt-0 lg:max-w-none lg:flex-row lg:items-start lg:justify-center lg:gap-8"
+              >
+                <!-- Tarjeta "Sin Poc Chuc": arena clara, dolores con tache. -->
+                <article
+                  data-compare-sin
+                  class="relative rounded-3xl bg-surface-base-light p-7 text-ink-primary-light shadow-lg sm:p-8 lg:w-[360px] lg:shrink-0 xl:w-[400px]"
+                >
+                  <span class="inline-flex items-center gap-2 rounded-full bg-ink-primary-light/10 px-4 py-1.5 text-overline uppercase tracking-wider text-ink-primary-light/60">
+                    Sin Poc Chuc
+                  </span>
+                  <h3 class="mt-4 font-display text-h3 font-bold leading-tight text-ink-primary-light">
+                    Lo armas tú,<br class="hidden sm:block" /> con todo encima.
+                  </h3>
+                  <ul class="mt-5">
+                    {
+                      [
+                        'Pierdes 15 a 25 horas cotizando hoteles, vuelos y traslados.',
+                        'Cada proveedor te da una versión distinta y nadie responde a tiempo.',
+                        'Cargas tú con la colecta y el dinero del grupo.',
+                        'Nadie te garantiza que todos lleguen juntos y a tiempo.',
+                      ].map((pain) => (
+                        <li class="flex items-start gap-3.5 border-t border-ink-primary-light/12 py-3.5 first:border-t-0 first:pt-0">
+                          <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ink-primary-light/10 text-ink-primary-light/70" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                              <line x1="18" y1="6" x2="6" y2="18" />
+                              <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                          </span>
+                          <span class="text-body-md leading-snug text-ink-primary-light/80">{pain}</span>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </article>
 
-          <!-- Bloque "Con Poc Chuc": navy de marca, beneficios con palomita + CTA.
-               Titular resaltado con un garabato tipo marcador (naranja). -->
-          <div
-            class="rounded-3xl bg-surface-base-dark p-8 text-ink-primary-dark ring-1 ring-accent-primary/20 sm:p-10 lg:p-12"
-            data-reveal
-            style="--reveal-delay:120ms"
-          >
-            <span class="inline-flex items-center gap-2 rounded-full bg-accent-primary/15 px-4 py-1.5 text-overline uppercase tracking-wider text-accent-primary">
-              Con Poc Chuc
-            </span>
-            <h3 class="relative mt-5 w-fit font-display text-h2 font-bold text-ink-primary-dark">
-              <span class="relative z-10">Lo armamos por ti.</span>
-              <!-- Garabato tipo marcador bajo el titular -->
-              <svg class="absolute -bottom-2 left-0 -z-0 h-[18px] w-full text-accent-primary" viewBox="0 0 300 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M4 11C70 4 150 4 210 7c30 1.5 60 3 86 1.5" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity="0.85" />
-              </svg>
-            </h3>
-            <ul class="mt-7 grid gap-4 sm:grid-cols-2">
-              {
-                [
-                  'Nos cuentas el viaje una vez y armamos todo de punta a punta.',
-                  'Cotización clara en 48 horas, con el presupuesto desglosado.',
-                  'Poc Chuc Travel Portal (PTP) con itinerario, reservas y contactos en la mano.',
-                  'Cero incidencias operativas: el grupo llega como reloj.',
-                ].map((benefit) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent-primary text-surface-base-dark" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </span>
-                    <span class="text-body-md text-ink-primary-dark/85">{benefit}</span>
-                  </li>
-                ))
-              }
-            </ul>
-            <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Button variant="primary" href="/contacto" icon="plane">Cotiza tu viaje</Button>
-              <Button variant="ghost" href="/sobre">Conoce más sobre nosotros →</Button>
-            </div>
+                <!-- Tarjeta "Con Poc Chuc": navy de marca, beneficios con
+                     palomita + CTA. Titular resaltado con un garabato naranja.
+                     Es la que queda sola al final de la animación. -->
+                <article
+                  data-compare-con
+                  class="relative rounded-3xl bg-surface-elevated-dark p-7 text-ink-primary-dark shadow-2xl ring-1 ring-accent-primary/25 sm:p-8 lg:w-[360px] lg:shrink-0 xl:w-[400px]"
+                >
+                  <span class="inline-flex items-center gap-2 rounded-full bg-accent-primary/15 px-4 py-1.5 text-overline uppercase tracking-wider text-accent-primary">
+                    Con Poc Chuc
+                  </span>
+                  <h3 class="relative mt-4 w-fit font-display text-h3 font-bold leading-tight text-ink-primary-dark">
+                    <span class="relative z-10">Lo armamos por ti.</span>
+                    <svg class="absolute -bottom-1.5 left-0 -z-0 h-[16px] w-full text-accent-primary" viewBox="0 0 300 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M4 11C70 4 150 4 210 7c30 1.5 60 3 86 1.5" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                    </svg>
+                  </h3>
+                  <ul class="mt-5">
+                    {
+                      [
+                        'Nos cuentas el viaje una vez y armamos todo de punta a punta.',
+                        'Cotización clara en 48 horas, con el presupuesto desglosado.',
+                        'Poc Chuc Travel Portal (PTP) con itinerario, reservas y contactos en la mano.',
+                        'Cero incidencias operativas: el grupo llega como reloj.',
+                      ].map((benefit) => (
+                        <li class="flex items-start gap-3.5 border-t border-ink-primary-dark/12 py-3.5 first:border-t-0 first:pt-0">
+                          <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-primary text-surface-base-dark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                              <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                          </span>
+                          <span class="text-body-md leading-snug text-ink-primary-dark/85">{benefit}</span>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                  <div class="mt-6 flex flex-col items-start gap-3">
+                    <Button variant="primary" href="/contacto" icon="plane">Cotiza tu viaje</Button>
+                    <a href="/sobre" class="text-body-sm font-semibold text-accent-primary transition-colors hover:text-accent-primary-hover">Conoce más sobre nosotros →</a>
+                  </div>
+                </article>
+              </div>
+            </Container>
           </div>
         </div>
-      </Container>
-    </Section>
+      </div>
+
+      <script>
+        // Escena de comparación con scroll fijado (solo escritorio).
+        // Al avanzar el scroll dentro de la "pista", la tarjeta "Sin" se
+        // desvanece y se desplaza, y la tarjeta "Con" se centra y crece hasta
+        // quedar sola. En móvil o con movimiento reducido no hace nada.
+        (() => {
+          const root = document.querySelector<HTMLElement>('[data-compare]');
+          if (!root) return;
+          const track = root.querySelector<HTMLElement>('[data-compare-track]');
+          const wrap = root.querySelector<HTMLElement>('[data-compare-cards]');
+          const sin = root.querySelector<HTMLElement>('[data-compare-sin]');
+          const con = root.querySelector<HTMLElement>('[data-compare-con]');
+          if (!track || !wrap || !sin || !con) return;
+
+          const mqDesktop = window.matchMedia('(min-width: 1024px)');
+          const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+          let active = false;
+          let ticking = false;
+
+          const clamp = (n: number, min: number, max: number) =>
+            Math.min(max, Math.max(min, n));
+
+          const reset = () => {
+            for (const el of [sin, con]) {
+              el.style.transform = '';
+              el.style.opacity = '';
+              el.style.willChange = '';
+              el.style.pointerEvents = '';
+            }
+          };
+
+          const apply = () => {
+            ticking = false;
+            if (!active) return;
+            const total = track.offsetHeight - window.innerHeight;
+            if (total <= 0) return;
+            const p = clamp(-track.getBoundingClientRect().top / total, 0, 1);
+
+            // Centrar la tarjeta "Con" en la zona de tarjetas.
+            const dx = wrap.clientWidth / 2 - (con.offsetLeft + con.offsetWidth / 2);
+            con.style.transform = `translateX(${dx * p}px) scale(${1 + 0.04 * p})`;
+
+            // Desvanecer y apartar la tarjeta "Sin".
+            sin.style.transform = `translateX(${-90 * p}px) scale(${1 - 0.12 * p})`;
+            sin.style.opacity = String(clamp(1 - p * 1.6, 0, 1));
+            sin.style.pointerEvents = p > 0.5 ? 'none' : '';
+          };
+
+          const onScroll = () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(apply);
+            }
+          };
+
+          const enable = () => {
+            if (active) return;
+            active = true;
+            con.style.willChange = 'transform';
+            sin.style.willChange = 'transform, opacity';
+            window.addEventListener('scroll', onScroll, { passive: true });
+            apply();
+          };
+          const disable = () => {
+            if (!active) return;
+            active = false;
+            window.removeEventListener('scroll', onScroll);
+            reset();
+          };
+          const evaluate = () => {
+            if (mqDesktop.matches && !mqReduce.matches) enable();
+            else disable();
+          };
+
+          evaluate();
+          mqDesktop.addEventListener('change', evaluate);
+          mqReduce.addEventListener('change', evaluate);
+          window.addEventListener('resize', () => {
+            if (active) apply();
+          });
+        })();
+      </script>
+    </section>
 
     <!-- 5.5 Servicios -->
     <Section reveal={false}>
